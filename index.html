@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DFS GPP Lineup Builder</title>
- <link rel="icon" type="image/png" href="./favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +25,7 @@ tr.lk td{background:rgba(34,197,94,.14)}tr.ex{opacity:.35}td input{width:54px;pa
 .xc{max-height:380px;overflow-y:auto;padding-right:4px}.xc h4{margin:0 0 6px;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;position:sticky;top:0;background:var(--card)}
 .xr{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:6px;font-size:13px;padding:3px 0}.xp{font-weight:700}
 .bar{grid-column:1/-1;height:4px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
-.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:10px}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:12px}
 .lcard{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
 .lh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line);font-size:12px}
 .pr{display:grid;grid-template-columns:42px 1fr auto;gap:8px;align-items:center;padding:5px 10px;border-bottom:1px solid var(--line);font-size:13px}
@@ -34,17 +33,96 @@ tr.lk td{background:rgba(34,197,94,.14)}tr.ex{opacity:.35}td input{width:54px;pa
 .pb.QB{background:#dc2626}.pb.RB{background:#16a34a}.pb.WR{background:#2563eb}.pb.TE{background:#d97706}.pb.FLEX{background:#7c3aed}.pb.DST{background:#475569}
 .lf{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:8px 4px;font-size:11px;color:var(--mute)}.lf b{display:block;font-size:14px;color:var(--ink)}
 #nav{margin-bottom:12px}
+:root{--bg:#eef2f9;--card:#fff;--line:#dbe3f0;--ink:#0d1526;--mute:#5d6b85;--blue:#2563eb;--vio:#7c3aed;--grn:#16a34a;--amb:#d97706;--red:#dc2626;--shadow:0 1px 2px rgba(15,23,42,.06),0 10px 28px -14px rgba(15,23,42,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0f1f;--card:#111a2e;--line:#1f2c47;--ink:#e8eefb;--mute:#8d9bb8;--blue:#4f8cff;--vio:#a78bfa;--grn:#34d399;--amb:#fbbf24;--red:#f87171;--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 30px -14px rgba(0,0,0,.75)}}
+body{max-width:1640px;margin:0 auto;padding:14px 14px 40px;background:radial-gradient(1100px 480px at 90% -12%,color-mix(in srgb,var(--vio) 16%,transparent),transparent),radial-gradient(900px 420px at -6% 0,color-mix(in srgb,var(--blue) 15%,transparent),transparent),var(--bg)}
+.top{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px 17px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#ef4444,#22c55e,#3b82f6,#f59e0b,#8b5cf6,#64748b)}
+.brand{display:flex;align-items:center;gap:12px}.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;font-size:23px;background:linear-gradient(135deg,var(--blue),var(--vio));box-shadow:0 8px 18px -8px var(--vio)}
+h1{font-size:21px;letter-spacing:-.02em;margin:0}
+.ups{display:flex;flex-wrap:wrap;gap:10px}.up{position:relative;display:flex;flex-direction:column;gap:2px;width:210px;padding:8px 12px;border:1.5px dashed var(--line);border-radius:12px;background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s}
+.up:hover,.up:focus-within{border-color:var(--blue)}.up input{position:absolute;opacity:0;width:1px;height:1px}
+.up b{font-size:12px;display:flex;gap:6px;align-items:center}.up b::before{content:"↑";color:var(--blue);font-weight:800}
+.up span{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up.ok{border-style:solid;border-color:var(--grn);background:color-mix(in srgb,var(--grn) 11%,var(--bg))}.up.ok b::before{content:"✓";color:var(--grn)}
+#al{flex-basis:100%;font-size:11px;margin-top:-6px}#al:empty{display:none}
+#nav{display:inline-flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
+#nav button{border:0;background:transparent;border-radius:999px;padding:7px 18px;color:var(--mute)}
+#nav button.on{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff;box-shadow:0 8px 18px -10px var(--vio)}
+.card{border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.card>b:first-child{display:inline-flex;align-items:center;gap:8px;font-size:15px;letter-spacing:-.01em}.card>b:first-child::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(var(--blue),var(--vio))}
+button,select,input,textarea{border-radius:10px}button{padding:7px 13px;transition:transform .12s,filter .12s,box-shadow .12s}button:hover{filter:brightness(1.1)}button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input[type=range]{accent-color:var(--vio)}input[type=checkbox]{accent-color:var(--blue)}
+#go{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff;border:0;padding:7px 13px;box-shadow:0 8px 18px -10px var(--vio)}
+#ex{background:linear-gradient(135deg,#10b981,#16a34a);color:#fff;border:0}
+#cl,#ic{background:transparent;color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent)}
+#pad{background:var(--amb);color:#2a1800;border:0}#dad{background:var(--vio);color:#fff;border:0}#gkA{background:var(--blue);color:#fff;border:0}#ia{background:var(--vio);color:#fff;border:0}
+button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#pf button[data-p=QB].on{background:#ef4444;border-color:#ef4444}#pf button[data-p=RB].on{background:#16a34a;border-color:#16a34a}#pf button[data-p=WR].on{background:#2563eb;border-color:#2563eb}#pf button[data-p=TE].on{background:#d97706;border-color:#d97706}#pf button[data-p=DST].on{background:#475569;border-color:#475569}
+td button{padding:2px 8px;border-radius:8px}tr:hover td{background:color-mix(in srgb,var(--blue) 7%,transparent)}tr.lk td{background:color-mix(in srgb,var(--grn) 16%,transparent)}
+td .pb{display:inline-block;min-width:38px;padding:2px 0}
+.lcard{background:var(--card);border-radius:14px;box-shadow:var(--shadow)}.lh{background:linear-gradient(90deg,color-mix(in srgb,var(--blue) 18%,var(--card)),var(--card))}
+.lh b{background:var(--blue);color:#fff;border-radius:8px;padding:1px 9px}.lf{background:color-mix(in srgb,var(--blue) 6%,var(--card))}
+.xc.QB h4{color:#ef4444}.xc.QB .bar i{background:#ef4444}.xc.RB h4{color:#16a34a}.xc.RB .bar i{background:#16a34a}.xc.WR h4{color:#3b82f6}.xc.WR .bar i{background:#3b82f6}.xc.TE h4{color:#d97706}.xc.TE .bar i{background:#d97706}.xc.DST h4{color:#64748b}.xc.DST .bar i{background:#64748b}
+.bar{height:5px}
+.tls{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.tl{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.tl b{display:block;font-size:21px;letter-spacing:-.02em}.tl span{font-size:11px;color:var(--mute)}
+.chip{display:inline-flex;gap:7px;align-items:center;padding:3px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12px;font-weight:600}.chip b{color:var(--blue)}
+.sep{width:1px;height:22px;background:var(--line);margin:0 6px}
+.xg{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}.xc{max-height:72vh;padding-right:6px}
+.xc h4{font-size:13px;letter-spacing:.02em;padding-bottom:6px;border-bottom:2px solid currentColor;margin-bottom:2px}.xc h4 span{color:var(--mute);font-weight:500;margin-left:4px}
+.xc.wide{column-width:300px;column-gap:30px;max-height:none}.xc.wide h4{column-span:all}
+.xr2{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.xn b{font-size:13px;font-weight:600}.xn span{display:block;font-size:11px;color:var(--mute)}
+.xv{display:flex;align-items:baseline;justify-content:flex-end;gap:8px}.xv b{font-size:15px}
+.xv em{font-style:normal;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px}
+.xv em.ps{background:color-mix(in srgb,var(--grn) 16%,transparent);color:var(--grn)}.xv em.ng{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.bar2{grid-column:1/-1;position:relative;height:6px;margin-top:5px;border-radius:4px;background:var(--line)}.bar2 i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--grn)}
+.bar2 u{position:absolute;top:-3px;width:2px;height:12px;border-radius:1px;background:var(--ink);opacity:.7;text-decoration:none}
+.xc.QB .bar2 i{background:#ef4444}.xc.RB .bar2 i{background:#16a34a}.xc.WR .bar2 i{background:#3b82f6}.xc.TE .bar2 i{background:#d97706}.xc.DST .bar2 i{background:#64748b}
+.xc.QB h4{color:#ef4444}.xc.RB h4{color:#16a34a}.xc.WR h4{color:#3b82f6}.xc.TE h4{color:#d97706}.xc.DST h4{color:#64748b}
+#xpf button[data-x=QB].on{background:#ef4444;border-color:#ef4444}#xpf button[data-x=RB].on{background:#16a34a;border-color:#16a34a}#xpf button[data-x=WR].on{background:#2563eb;border-color:#2563eb}#xpf button[data-x=TE].on{background:#d97706;border-color:#d97706}#xpf button[data-x=DST].on{background:#475569;border-color:#475569}
+.empty{padding:48px 10px;text-align:center;color:var(--mute)}
+.pr{grid-template-columns:42px 1fr 38px auto}
+#rv{display:inline-flex;gap:4px;padding:4px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
+#rv button{border:0;background:transparent;border-radius:999px;padding:6px 20px;color:var(--mute)}#rv button.on{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff}
+body.rvx #lc{display:none!important}body:not(.rvx) #ec{display:none}
+.fl.rBB{background:#63b0fb;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.28)}
+#ov{display:inline-flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}#ov button{border:0;background:transparent;border-radius:999px;padding:6px 18px;color:var(--mute)}#ov button.on{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff}
+#oe{background:var(--amb);color:#2a1800;border:0}#oe.on{background:var(--grn);color:#04210f}
+table.ot{border-collapse:separate;border-spacing:0 6px}table.ot th{background:transparent;position:static;white-space:nowrap}table.ot td{background:var(--bg);border:0;padding:10px 12px}
+table.ot td:first-child{border-radius:12px 0 0 12px}table.ot td:last-child{border-radius:0 12px 12px 0}table.ot tr:hover td{background:color-mix(in srgb,var(--blue) 10%,var(--bg))}
+.gm{font-size:14px}.gm u{text-decoration:none;color:var(--mute);margin:0 6px;font-size:11px}.gm span{color:var(--mute)}
+.fv{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:12px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.ib{width:116px;margin:0 auto;text-align:center}.ib b{font-size:14px}.ib small{color:var(--mute);margin-right:6px;font-size:11px}.ib i{display:block;height:5px;border-radius:3px;margin-top:4px;background:linear-gradient(90deg,var(--blue),var(--vio))}
+.dl{font-family:'JetBrains Mono',monospace;font-size:13px}.dl.pos{color:var(--grn)}.dl.neg{color:var(--red)}table.ot input{width:72px}
+table.ot th,table.ot td{text-align:center}table.ot th:nth-child(-n+2),table.ot td:nth-child(-n+2){text-align:left}table.ot th{padding:6px 12px}
+@media (max-width:1100px){table.ot td{padding:9px 6px}table.ot th{padding:6px}.ib{width:84px}.ib small{display:none}.gm{font-size:13px}table.ot td:nth-child(7){white-space:normal;font-size:12px}table.ot input{width:60px}}
+.xh{margin:6px 0 8px;font-size:13px}.xsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:0 0 20px}
+.qs{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.qh{display:flex;justify-content:space-between;align-items:center;gap:8px}.qh>b{font-size:17px}
+.qm{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:10px;font-size:10px;color:var(--mute)}.qm b{display:block;font-size:15px;color:var(--ink)}
+.qp{margin-top:8px;font-size:11px;color:var(--mute)}.qp b{color:var(--blue)}
+.fl{font-size:9px;font-weight:800;padding:1px 5px;border-radius:5px;color:#fff;margin-left:5px;vertical-align:1px}
+.fl.g0{background:#3b82f6}.fl.g1{background:#f59e0b}.fl.g2{background:#10b981}.fl.g3{background:#ec4899}.fl.g4{background:#8b5cf6}
+.pr.g0{box-shadow:inset 3px 0 0 #3b82f6}.pr.g1{box-shadow:inset 3px 0 0 #f59e0b}.pr.g2{box-shadow:inset 3px 0 0 #10b981}.pr.g3{box-shadow:inset 3px 0 0 #ec4899}.pr.g4{box-shadow:inset 3px 0 0 #8b5cf6}.own{text-align:right;font-size:12px;font-weight:700;color:var(--mute)}.own.lo{color:var(--grn)}.own.hi{color:var(--red)}
+.pr{grid-template-columns:40px minmax(0,1fr) auto;gap:10px;min-height:52px;padding:6px 10px}
+.nm{display:flex;flex-direction:column;gap:2px;min-width:0}.n1{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n2{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt{display:flex;flex-direction:column;align-items:flex-end;line-height:1.3}.rt>span:first-child{font-size:13px;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<h1>DFS GPP Lineup Builder</h1><div class="sub">DraftKings NFL Classic · CSV in, tournament lineups out</div>
+<header class="top">
+ <div class="brand"><span class="logo">🏈</span><div><h1>GPP Lineup Lab</h1><div class="sub" style="margin:0">DraftKings NFL Classic · tournament lineup builder</div></div></div>
+ <div class="ups">
+  <label class="up"><input type="file" id="f" accept=".csv"><b>Projections</b><span id="st">Choose CSV</span></label>
+  <label class="up"><input type="file" id="fd" accept=".csv"><b>DK salaries</b><span id="ds">Choose CSV</span></label>
+ </div>
+ <div id="al" class="mu"></div>
+</header>
 
 <div class="row" id="nav"><button class="on" data-t="b">Lineup Builder</button><button data-t="o">Game Odds</button></div>
 <div data-v="b">
-<div class="card row">
- <input type="file" id="f" accept=".csv">
- <span id="st" class="mu">① Projections CSV (Player, Position, Team, Opponent, Salary, Projection, Ceiling, Ownership)</span>
- <span style="flex-basis:100%"></span><input type="file" id="fd" accept=".csv"><span id="ds" class="mu">② DraftKings DKSalaries.csv (supplies player IDs, required to export)</span><span id="al" class="mu"></span>
-</div>
-
 <div class="card"><div class="grid">
  <label># Lineups<input id="n" type="number" value="20" min="1" max="150"></label>
  <label>Ceiling weight <span id="vcw">70%</span><input id="cw" type="range" min="0" max="100" value="70"></label>
@@ -81,13 +159,18 @@ tr.lk td{background:rgba(34,197,94,.14)}tr.ex{opacity:.35}td input{width:54px;pa
  <div class="sub" style="margin:4px 0">Game stack: the QB from the chosen team plus one different teammate for each slot you fill (up to 3, e.g. WR + WR/TE + WR/RB), plus at least the chosen number of players from the opposing team. A game stack replaces the global stack and bring-back checkboxes for that lineup.</div>
  <div id="rl" style="margin-top:8px"></div></div>
 
-<div class="card" id="lc" style="display:none"><b>Player exposure</b> <span class="mu">· share of lineups each player is in, vs. projected field ownership</span>
- <div id="xw" class="sub" style="color:var(--bad);font-weight:600"></div><div id="exg" class="xg"></div><div id="tex" class="row"></div>
- <div class="row" style="margin-top:16px"><b>Lineups</b><input id="ls" placeholder="Search a player in these lineups" style="min-width:220px"><span id="lcnt" class="mu"></span></div><div id="lus" class="lg"></div></div>
+<div id="rv" style="display:none"><button class="on" data-r="l">Lineups</button><button data-r="x">Exposure</button></div>
+<div class="card" id="lc" style="display:none"><div class="row"><b>Lineups</b><input id="ls" placeholder="Search a player in these lineups" style="min-width:240px"><select id="sf"><option value="all">All stack types</option><option value="stk">QB stacked</option><option value="bb">Has bring-back</option><option value="full">Stack + bring-back</option><option value="nobb">No bring-back</option><option value="mini">Has mini stack</option><option value="naked">Naked QB (no stack)</option></select><span id="lcnt" class="mu"></span></div>
+ <div class="sub" style="margin:8px 0 0">Rows with the same colored edge are in the same game. <b>STK</b> stacked with the QB · <b>BB</b> bring-back against the QB · <b>MINI</b> teammates without the QB (including D/ST + RB) · <b>VS</b> opposing players outside the QB game.</div>
+ <div id="xw" class="sub" style="color:var(--bad);font-weight:600;margin-top:8px"></div><div id="lus" class="lg"></div></div>
 
-</div><div data-v="o" style="display:none"><div class="card"><b>Game odds</b> <span class="mu">· Week 13 main slate · DraftKings lines via ESPN</span>
- <div class="wrap" style="max-height:none;margin-top:8px"><table id="gt"></table></div>
- <div class="sub" style="margin-top:6px">Lines pulled Dec 3. Edit Home spread (negative = home favored) or Total to refresh; implied totals update everywhere. Open → current shows how the market has moved.</div></div>
+<div class="card" id="ec"><b>Player exposure</b>
+ <div class="sub" style="margin:4px 0 0">Bar = your share of lineups · tick = projected field ownership · chip = your exposure minus field ownership, in points</div>
+ <div id="xt" class="tls"></div><div id="tex" class="row" style="margin-bottom:12px"></div><div id="xs"></div><div id="xpf" class="row" style="margin-bottom:10px"></div><div id="exg" class="xg"></div></div></div><div data-v="o" style="display:none"><div class="card"><b>Game odds</b> <span class="mu">· Week 13 main slate · DraftKings lines via ESPN · pulled Dec 3</span>
+ <div id="ot" class="tls"></div>
+ <div class="row" style="margin:4px 0 8px"><div id="ov"><button class="on" data-o="g">Games</button><button data-o="t">Team totals</button></div><button id="oe">Edit lines</button></div>
+ <div class="wrap" style="max-height:none"><table id="gt" class="ot"></table></div>
+ <div class="sub" style="margin-top:8px">Click any column header to sort. Edit lines lets you update the home spread (negative = home favored) and the total, and implied totals update across the whole app. Δ columns compare to the opening line.</div></div>
 
 </div><div data-v="b"><div class="card"><div class="row" id="pf"></div>
  <details style="margin:8px 0"><summary>Injury statuses: paste a report</summary>
@@ -113,12 +196,13 @@ function load(t){const rows=parseCSV(t),h=rows[0].map(x=>x.trim().toLowerCase())
  const ix=n=>h.indexOf(n);const g=(r,n)=>r[ix(n)]||'';
  S.pool=rows.slice(1).map((r,i)=>({i,id:g(r,'player id')||('x'+i),n:g(r,'player'),pos:g(r,'position').toUpperCase().replace('D/ST','DST'),tm:g(r,'team'),opp:g(r,'opponent'),
   sal:+g(r,'salary')||0,pr:+g(r,'projection')||0,ce:+g(r,'ceiling')||0,ow:+g(r,'ownership')||0})).filter(p=>p.n&&POS.includes(p.pos)&&p.sal);
- S.raw=t;S.lus=[];applyOdds();matchDK();$('st').textContent=S.pool.length+' players · '+new Set(S.pool.map(p=>p.tm)).size+' teams loaded';
+ S.raw=t;S.lus=[];shortN();applyOdds();matchDK();$('st').textContent=S.pool.length+' players · '+new Set(S.pool.map(p=>p.tm)).size+' teams loaded';
  renderPool();fillRules();$('lc').style.display='none'}
 function save(){try{localStorage.setItem('dfs',JSON.stringify({raw:S.raw,dk:S.dkraw,inj:S.inj,rules:S.rules,mn:S.mn,rh:S.rh,dh:S.dh,lock:[...S.lock],ex:[...S.ex],mx:S.mx}))}catch(e){}}
 $('f').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{load(r.result);const ids=new Set(S.pool.map(p=>p.id));S.lock=new Set([...S.lock].filter(i=>ids.has(i)));S.ex=new Set([...S.ex].filter(i=>ids.has(i)));Object.keys(S.mx).forEach(i=>{if(!ids.has(i))delete S.mx[i]});Object.keys(S.inj).forEach(i=>{if(!ids.has(i))delete S.inj[i]});Object.keys(S.mn).forEach(i=>{if(!ids.has(i))delete S.mn[i]});S.rules.pair=S.rules.pair.filter(r=>ids.has(r.a));S.rules.dst=S.rules.dst.filter(r=>S.pool.some(p=>p.tm==r.t)).map(r=>({...r,rb:ids.has(r.rb)?r.rb:''}));S.rules.game=S.rules.game.filter(r=>S.pool.some(p=>p.tm==r.t)&&S.pool.some(p=>p.tm==r.o));fillRules();renderPool();save()};r.readAsText(f)};
 
 function renderPool(){
+ $('st').parentNode.classList.toggle('ok',!!S.pool.length);$('ds').parentNode.classList.toggle('ok',!!S.dkmap);
  $('pf').innerHTML=['ALL',...POS].map(p=>`<button class="${S.pos==p?'on':''}" data-p="${p}">${p}</button>`).join('');
  $('pf').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.pos=b.dataset.p;renderPool()});
  const q=$('q').value.toLowerCase();
@@ -127,7 +211,7 @@ function renderPool(){
  a.sort((x,y)=>{const A=v(x),B=v(y);return (A>B?1:A<B?-1:0)*S.d});
  const H=[['pos','Pos'],['n','Player'],['tm','Team'],['sal','Salary'],['pr','Proj'],['ce','Ceil'],['ow','Own%'],['val','Ceil/$k'],['imp','Tm Tot']];
  $('pt').innerHTML='<tr>'+H.map(([k,l])=>`<th data-k="${k}">${l}${S.k==k?(S.d<0?' ▼':' ▲'):''}</th>`).join('')+'<th>Opp</th><th>Status</th><th>Lock</th><th>Excl</th><th>Min%</th><th>Max%</th></tr>'+
- a.map(p=>`<tr class="${S.lock.has(p.id)?'lk':''} ${S.ex.has(p.id)?'ex':''}"><td><span class="tag">${p.pos}</span></td><td>${p.n}</td><td>${p.tm}</td><td class="m">${p.sal}</td><td class="m">${p.pr.toFixed(1)}</td><td class="m">${p.ce.toFixed(1)}</td><td class="m">${p.ow.toFixed(1)}</td><td class="m">${(p.ce/p.sal*1000).toFixed(2)}</td><td class="m">${p.imp?p.imp.toFixed(1):'–'}</td><td>${p.opp}</td><td><select data-i="${p.id}" style="color:${S.inj[p.id]=='Q'?'#d97706':S.inj[p.id]?'var(--bad)':'inherit'}">${['','Q','D','OUT','IR'].map(v=>`<option value="${v}" ${(S.inj[p.id]||'')==v?'selected':''}>${v||'–'}</option>`).join('')}</select></td>
+ a.map(p=>`<tr class="${S.lock.has(p.id)?'lk':''} ${S.ex.has(p.id)?'ex':''}"><td><span class="tag pb ${p.pos}">${p.pos}</span></td><td>${p.n}</td><td>${p.tm}</td><td class="m">${p.sal}</td><td class="m">${p.pr.toFixed(1)}</td><td class="m">${p.ce.toFixed(1)}</td><td class="m">${p.ow.toFixed(1)}</td><td class="m">${(p.ce/p.sal*1000).toFixed(2)}</td><td class="m">${p.imp?p.imp.toFixed(1):'–'}</td><td>${p.opp}</td><td><select data-i="${p.id}" style="color:${S.inj[p.id]=='Q'?'#d97706':S.inj[p.id]?'var(--bad)':'inherit'}">${['','Q','D','OUT','IR'].map(v=>`<option value="${v}" ${(S.inj[p.id]||'')==v?'selected':''}>${v||'–'}</option>`).join('')}</select></td>
  <td><button data-l="${p.id}">🔒</button></td><td><button data-x="${p.id}">✕</button></td><td><input type="number" min="0" max="100" data-n="${p.id}" value="${S.mn[p.id]??''}" placeholder="–"></td><td><input type="number" min="0" max="100" data-m="${p.id}" value="${S.mx[p.id]??''}" placeholder="–"></td></tr>`).join('');
  $('pt').querySelectorAll('th[data-k]').forEach(t=>t.onclick=()=>{const k=t.dataset.k;S.d=S.k==k?-S.d:(k=='n'||k=='tm'||k=='pos'?1:-1);S.k=k;renderPool()});
  $('pt').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=b.dataset.l;S.lock.has(i)?S.lock.delete(i):(S.lock.add(i),S.ex.delete(i));save();renderPool()});
@@ -206,16 +290,13 @@ const ORD=L=>{const r=L.filter(x=>x.pos=='RB'),w=L.filter(x=>x.pos=='WR'),t=L.fi
 function renderLus(){
  $('lc').style.display=S.lus.length?'':'none';
  const SL=['QB','RB','RB','WR','WR','WR','TE','FLEX','DST'],n=S.lus.length;
- const lq=nk($('ls').value||''),has=L=>!lq||L.some(x=>nk(x.n).includes(lq));$('lcnt').textContent=lq?'Showing '+S.lus.filter(has).length+' of '+n+' lineups':'';
- $('lus').innerHTML=S.lus.map((L,k)=>{if(!has(L))return '';const o=ORD(L),q=L[0],sal=L.reduce((a,x)=>a+x.sal,0),pr=L.reduce((a,x)=>a+x.pr,0),ce=L.reduce((a,x)=>a+x.ce,0),ow=L.reduce((a,x)=>a+x.ow,0);
+ const lq=nk($('ls').value||''),sf=$('sf').value,has=L=>(!lq||L.some(x=>nk(x.n).includes(lq)))&&sfOK(L,sf);$('lcnt').textContent=(lq||sf!='all')?'Showing '+S.lus.filter(has).length+' of '+n+' lineups':'';
+ $('lus').innerHTML=S.lus.map((L,k)=>{if(!has(L))return '';const fl=flags(L),o=ORD(L),q=L[0],sal=L.reduce((a,x)=>a+x.sal,0),pr=L.reduce((a,x)=>a+x.pr,0),ce=L.reduce((a,x)=>a+x.ce,0),ow=L.reduce((a,x)=>a+x.ow,0);
   const st=L.filter(x=>x.tm==q.tm&&x.pos!='QB'&&x.pos!='DST').length,bb=L.filter(x=>x.tm==q.opp&&x.pos!='DST').length,tt=GT(q.tm);
   return `<div class="lcard"><div class="lh"><b>#${k+1}</b><span class="mu">${q.tm} stack +${st}${bb?' · BB '+bb:''}${tt?' · O/U '+tt:''}</span></div>`+
-  o.map((x,i)=>`<div class="pr"><span class="pb ${SL[i]}">${SL[i]}</span><span${lq&&nk(x.n).includes(lq)?' class="hi"':''}>${x.n}${ib(x)}${SL[i]=='FLEX'?` <span class="mu">(${x.pos})</span>`:''} <span class="mu">${x.tm} ${ol(x)}</span></span><span class="m mu">${x.sal}</span></div>`).join('')+
+  o.map((x,i)=>`<div class="pr${fl[x.id]?' g'+fl[x.id].c:''}"><span class="pb ${SL[i]}">${SL[i]}</span><div class="nm"><span class="n1${lq&&nk(x.n).includes(lq)?' hi':''}" title="${x.n}">${x.sn||x.n}${ib(x)}</span><span class="n2">${x.tm} ${ol(x)}${SL[i]=='FLEX'?' · '+x.pos:''}${fchip(fl[x.id])}</span></div><div class="rt"><span class="m">${x.sal}</span><span class="own m ${x.ow<5?'lo':x.ow>=15?'hi':''}" title="Projected ownership">${x.ow.toFixed(0)}%</span></div></div>`).join('')+
   `<div class="lf"><span><b>$${sal}</b>salary</span><span><b>${pr.toFixed(1)}</b>proj</span><span><b class="hi">${ce.toFixed(1)}</b>ceil</span><span><b>${ow.toFixed(0)}%</b>own</span></div></div>`}).join('');
- $('exg').innerHTML=POS.map(q=>{const a=S.pool.filter(p=>p.pos==q&&S.cnt[p.id]).sort((x,y)=>S.cnt[y.id]-S.cnt[x.id]);
-  return `<div class="xc"><h4>${q}</h4>`+a.map(p=>{const e=S.cnt[p.id]/n*100;return `<div class="xr"><span class="m xp">${e.toFixed(0)}%</span><span>${p.n}${ib(p)} <span class="mu">${p.tm} ${ol(p)}</span></span><span class="m mu">own ${p.ow.toFixed(0)}%</span><div class="bar"><i style="width:${e}%"></i></div></div>`}).join('')+'</div>'}).join('');
- const tm={};S.lus.forEach(L=>tm[L[0].tm]=(tm[L[0].tm]||0)+1);
- $('tex').innerHTML='<span class="mu">QB team stacks:</span>'+Object.entries(tm).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`<span class="tag">${t} ${(c/n*100).toFixed(0)}%</span>`).join('');warn();renderRules()}
+warn();renderRules();renderExp()}
 
 $('ex').onclick=()=>{if(!S.lus.length){$('gs').textContent='Build lineups first.';return}
  if(!S.dkmap){$('gs').textContent='Upload your DKSalaries.csv first (needed for DraftKings player IDs).';return}
@@ -232,15 +313,26 @@ const fav=(a,h,hs)=>hs<0?h+' '+hs:hs>0?a+' '+(-hs):'PK';
 let AV=0;const GT=t=>{const g=G.find(g=>g[0]==t||g[1]==t);return g?g[3]:0};
 function applyOdds(){const T={};G.forEach(([a,h,hs,t])=>{T[h]=(t-hs)/2;T[a]=(t+hs)/2});const v=Object.values(T);AV=v.length?v.reduce((a,b)=>a+b,0)/v.length:0;S.pool.forEach(p=>{p.imp=T[p.tm]||0;p.oi=T[p.opp]||0})}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('[data-v]').forEach(e=>e.style.display=e.dataset.v==b.dataset.t?'':'none')});
+let OS={k:'tot',d:-1,v:'g',ed:false};
 function renderGames(){
- const hd=['Game','Line','Open','Home sprd','Total','Δ Total','Imp away','Imp home','ML away','ML home'];
- const rows=G.map((g,i)=>[g,i]).sort((x,y)=>y[0][3]-x[0][3]);
- $('gt').innerHTML='<tr>'+hd.map(h=>`<th style="cursor:default">${h}</th>`).join('')+'</tr>'+rows.map(([g,i])=>{const [a,h,hs,t,ohs,ot,ma,mh]=g,d=t-ot;
-  return `<tr><td><b>${a}</b> @ <b>${h}</b></td><td>${fav(a,h,hs)}</td><td class="mu">${fav(a,h,ohs)} / ${ot}</td>
-  <td><input type="number" step="0.5" data-g="${i}" data-f="2" value="${hs}"></td><td><input type="number" step="0.5" data-g="${i}" data-f="3" value="${t}"></td>
-  <td class="m" style="color:${d>0?'var(--acc)':d<0?'var(--bad)':'inherit'}">${d>0?'+':''}${d.toFixed(1)}</td>
-  <td class="m">${((t+hs)/2).toFixed(1)}</td><td class="m">${((t-hs)/2).toFixed(1)}</td><td class="m">${sg(ma)}</td><td class="m">${sg(mh)}</td></tr>`}).join('');
+ const gd=G.map(([a,h,hs,t,ohs,ot,ma,mh],i)=>({i,a,h,hs,t,ohs,ot,ma,mh,ia:(t+hs)/2,ih:(t-hs)/2,dt:t-ot,sp:Math.abs(hs),ds:Math.abs(hs-ohs),g:a+'@'+h,tot:t})),teams=[];
+ gd.forEach(g=>{teams.push({tm:g.a,opp:g.h,at:true,imp:g.ia,oi:g.ih,sp:-g.hs,tot:g.t,ml:g.ma,dt:g.dt,di:g.ia-(g.ot+g.ohs)/2});teams.push({tm:g.h,opp:g.a,at:false,imp:g.ih,oi:g.ia,sp:g.hs,tot:g.t,ml:g.mh,dt:g.dt,di:g.ih-(g.ot-g.ohs)/2})});
+ const mm=(a,k)=>[Math.min(...a.map(x=>x[k])),Math.max(...a.map(x=>x[k]))],w=(v,r)=>Math.round(12+88*(v-r[0])/((r[1]-r[0])||1)),tr=mm(gd,'t'),ir=mm(teams,'imp');
+ const top=(a,k)=>a.reduce((m,x)=>x[k]>m[k]?x:m),bot=(a,k)=>a.reduce((m,x)=>x[k]<m[k]?x:m);
+ const hi=top(gd,'t'),lo=bot(gd,'t'),bf=top(gd,'sp'),ti=top(teams,'imp'),mv=top(gd,'dt');
+ const tl=(v,l)=>`<div class="tl"><b class="m">${v}</b><span>${l}</span></div>`;
+ $('ot').innerHTML=tl(hi.t.toFixed(1),'Highest total · '+hi.a+' @ '+hi.h)+tl(lo.t.toFixed(1),'Lowest total · '+lo.a+' @ '+lo.h)+tl(fav(bf.a,bf.h,bf.hs),'Biggest favorite')+tl(ti.tm+' '+ti.imp.toFixed(1),'Top implied total')+tl((mv.dt>0?'+':'')+mv.dt.toFixed(1),'Biggest total move · '+mv.a+' @ '+mv.h);
+ const d1=x=>`<b class="dl ${x>0?'pos':x<0?'neg':''}">${x>0?'+':''}${x.toFixed(1)}</b>`,bar=(v,r,lb)=>`<div class="ib">${lb?`<small>${lb}</small>`:''}<b class="m">${v.toFixed(1)}</b><i style="width:${w(v,r)}%"></i></div>`,ssg=n=>n>0?'+'+n:n<0?''+n:'PK';
+ const arr=OS.v=='g'?gd:teams,k=OS.k;arr.sort((x,y)=>{const A=x[k],B=y[k];return (typeof A=='string'?A.localeCompare(B):A-B)*OS.d});
+ const hd=OS.v=='g'?[['g','Game'],['sp',OS.ed?'Home spread':'Line'],['tot','Total'],['dt','Δ Total'],['ia','Away implied'],['ih','Home implied'],['ds','Line move'],['','Moneyline']]:[['','#'],['tm','Team'],['imp','Implied total'],['di','Δ Implied'],['oi','Opp implied'],['sp','Spread'],['ml','Moneyline'],['tot','Game total'],['dt','Δ Total']];
+ const inp=(i,f,v)=>`<input type="number" step="0.5" data-g="${i}" data-f="${f}" value="${v}">`;
+ const rows=OS.v=='g'?gd.map(g=>`<tr><td class="gm"><b>${g.a}</b><u>@</u><b>${g.h}</b></td><td>${OS.ed?inp(g.i,2,g.hs):`<span class="fv">${fav(g.a,g.h,g.hs)}</span>`}</td><td>${OS.ed?inp(g.i,3,g.t):bar(g.t,tr)}</td><td>${d1(g.dt)}</td><td>${bar(g.ia,ir,g.a)}</td><td>${bar(g.ih,ir,g.h)}</td><td><span class="mu">${fav(g.a,g.h,g.ohs)}</span> → ${fav(g.a,g.h,g.hs)}</td><td class="m">${sg(g.ma)} / ${sg(g.mh)}</td></tr>`).join(''):
+  teams.map((t,n)=>`<tr><td class="mu">${n+1}</td><td class="gm"><b>${t.tm}</b><u>${t.at?'@':'vs'}</u><span>${t.opp}</span></td><td>${bar(t.imp,ir)}</td><td>${d1(t.di)}</td><td class="m">${t.oi.toFixed(1)}</td><td><span class="fv">${ssg(t.sp)}</span></td><td class="m">${sg(t.ml)}</td><td class="m">${t.tot.toFixed(1)}</td><td>${d1(t.dt)}</td></tr>`).join('');
+ $('gt').innerHTML='<tr>'+hd.map(([c,l])=>c?`<th data-k="${c}">${l}${OS.k==c?(OS.d<0?' ▼':' ▲'):''}</th>`:`<th style="cursor:default">${l}</th>`).join('')+'</tr>'+(OS.ed&&OS.v=='t'?'<tr><td colspan="9" class="mu">Switch to Games to edit lines.</td></tr>':'')+rows;
+ $('gt').querySelectorAll('th[data-k]').forEach(t=>t.onclick=()=>{const c=t.dataset.k;OS.d=OS.k==c?-OS.d:(c=='g'||c=='tm'||(OS.v=='t'&&c=='sp')?1:-1);OS.k=c;renderGames()});
  $('gt').querySelectorAll('input').forEach(n=>n.onchange=()=>{G[+n.dataset.g][+n.dataset.f]=+n.value;try{localStorage.setItem('dfs_odds',JSON.stringify(G.map(g=>[g[2],g[3]])))}catch(e){}applyOdds();renderGames();renderPool()})}
+document.querySelectorAll('#ov [data-o]').forEach(b=>b.onclick=()=>{OS.v=b.dataset.o;OS.k=OS.v=='g'?'tot':'imp';OS.d=-1;document.querySelectorAll('#ov [data-o]').forEach(x=>x.classList.toggle('on',x==b));renderGames()});
+$('oe').onclick=()=>{OS.ed=!OS.ed;$('oe').classList.toggle('on',OS.ed);$('oe').textContent=OS.ed?'Done editing':'Edit lines';renderGames()};
 renderGames();
 
 /* ---------- DraftKings ID matching ---------- */
@@ -257,7 +349,7 @@ function matchDK(){if(!S.dkmap)return;let m=0;const bad=[];
  renderPool();save()}
 let clT=0;$('cl').onclick=()=>{if(!S.lus.length){$('gs').textContent='No lineups to clear.';return}
  if(!clT){$('cl').textContent='Click again to confirm';clT=setTimeout(()=>{clT=0;$('cl').textContent='Clear lineups'},3000);return}
- clearTimeout(clT);clT=0;$('cl').textContent='Clear lineups';S.lus=[];S.cnt={};['lus','exg','tex'].forEach(i=>$(i).innerHTML='');$('lc').style.display='none';$('gs').textContent='Lineups cleared';renderRules()};
+ clearTimeout(clT);clT=0;$('cl').textContent='Clear lineups';S.lus=[];S.cnt={};['lus','exg','tex'].forEach(i=>$(i).innerHTML='');$('lc').style.display='none';$('gs').textContent='Lineups cleared';renderRules();renderExp()};
 /* ---------- injury status ---------- */
 const ol=p=>{const a=G.some(g=>g[0]==p.tm),h=G.some(g=>g[1]==p.tm);return p.opp?(a?'@ ':h?'vs ':'')+p.opp:''};
 const BADS=['OUT','IR','D'];
@@ -289,6 +381,9 @@ function fillGT(){const g=G[+$('gkG').value];if(!g)return;
  $('gkT').innerHTML=`<option value="${g[0]}">${g[0]} QB (${((g[3]+g[2])/2).toFixed(1)} implied)</option><option value="${g[1]}">${g[1]} QB (${((g[3]-g[2])/2).toFixed(1)} implied)</option>`}
 $('gkG').onchange=fillGT;
 $('gkA').onclick=()=>{const g=G[+$('gkG').value],t=$('gkT').value;if(!g||!t)return;S.rules.game.push({t,o:t==g[0]?g[1]:g[0],sl:['gk1','gk2','gk3'].map(i=>$(i).value).filter(Boolean),b:+$('gkB').value,pct:pc('gkP')});save();renderRules()};
+function sfOK(L,sf){if(sf=='all')return true;const r=Object.values(flags(L)).map(f=>f.r),s=r.includes('STK'),b=r.includes('BB');
+ return sf=='stk'?s:sf=='bb'?b:sf=='full'?s&&b:sf=='nobb'?!b:sf=='mini'?r.includes('MINI'):sf=='naked'?!s:true}
+$('sf').onchange=()=>renderLus();
 $('ls').oninput=()=>renderLus();
 const pc=id=>Math.min(100,Math.max(5,+$(id).value||50));
 $('pad').onclick=()=>{const a=S.pool.find(p=>p.pos!='DST'&&nk(p.n)==nk($('pa').value));if(!a){$('rm').textContent='Player not found. Pick a name from the list.';return}
@@ -303,6 +398,46 @@ function renderRules(){const n=S.lus.length,h=[];
   h.push(`<div class="row" style="margin:4px 0"><span class="tag">Game stack: ${r.t} QB + ${slOf(r).map(s=>SLN[s]).join(' + ')||'(no teammates)'}${r.b?` + ≥${r.b} ${r.o} bring-back${r.b>1?'s':''}`:''} · ${r.pct}%${st}</span><button data-rm="g:${i}">✕</button></div>`)});
  $('rl').innerHTML=h.join('')||'<span class="mu">No rules yet.</span>';
  $('rl').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.rm.split(':');(k=='p'?S.rules.pair:k=='g'?S.rules.game:S.rules.dst).splice(+i,1);save();renderRules()})}
+/* ---------- short names + exposure view ---------- */
+function shortN(){const grp={};
+ S.pool.forEach(p=>{if(p.pos=='DST')return;const t=p.n.trim().split(/\s+/);p._f=t[0];p._l=t.slice(1).join(' ');p._i=/^[A-Z]{2,}$|\./.test(t[0])?t[0]:t[0][0]+'.';(grp[p._i+'|'+p._l]=grp[p._i+'|'+p._l]||[]).push(p)});
+ S.pool.forEach(p=>{if(p.pos=='DST'){p.sn=p.n.trim().split(/\s+/).pop();return}
+  let ini=p._i;const g=grp[p._i+'|'+p._l];
+  if(g.length>1&&ini.length==2&&ini[1]=='.'){let L=2;while(L<p._f.length&&g.some(q=>q!==p&&q._f.slice(0,L).toLowerCase()==p._f.slice(0,L).toLowerCase()))L++;ini=p._f.slice(0,L)+'.'}
+  p.sn=ini+' '+p._l})}
+const FT={STK:'Stacked with the QB',BB:'Bring-back: plays against the QB stack',MINI:'Mini stack: teammates without the QB',VS:'Plays against another player in this lineup'};
+function flags(L){const key=p=>[p.tm,p.opp].sort().join('|'),q=L[0],games={},out={};let c=0;
+ L.forEach(p=>(games[key(p)]=games[key(p)]||[]).push(p));
+ Object.values(games).forEach(g=>{if(g.length<2)return;const ci=c++%5,mates=g.filter(x=>x!==q&&x.tm==q.tm&&x.pos!='DST').length,bb=g.filter(x=>x.tm!=q.tm&&x.pos!='DST').length;
+  g.forEach(p=>{let r;
+   if(g.includes(q)){r=p.pos=='DST'?'MINI':p===q?(mates?'STK':bb?'VS':'MINI'):p.tm==q.tm?'STK':'BB'}
+   else r=g.some(x=>x!==p&&x.tm==p.tm)?'MINI':'VS';
+   out[p.id]={c:ci,r}})});
+ return out}
+const fchip=f=>f?` <span class="fl g${f.c} r${f.r}" title="${FT[f.r]}">${f.r}</span>`:'';
+document.querySelectorAll('#rv button').forEach(b=>b.onclick=()=>{document.body.classList.toggle('rvx',b.dataset.r=='x');document.querySelectorAll('#rv button').forEach(x=>x.classList.toggle('on',x==b))});
+let XP='ALL',XS='e';
+function renderExp(){const n=S.lus.length;
+ $('rv').style.display=n?'':'none';if(!n){document.body.classList.remove('rvx');document.querySelectorAll('#rv button').forEach(x=>x.classList.toggle('on',x.dataset.r=='l'))}
+ $('xpf').innerHTML=['ALL',...POS].map(p=>`<button class="${XP==p?'on':''}" data-x="${p}">${p}</button>`).join('')+'<span class="sep"></span>'+[['e','By exposure'],['l','By vs. field']].map(([k,l])=>`<button class="${XS==k?'on':''}" data-s="${k}">${l}</button>`).join('');
+ $('xpf').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{XP=b.dataset.x;renderExp()});
+ $('xpf').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{XS=b.dataset.s;renderExp()});
+ if(!n){$('xt').innerHTML='';$('tex').innerHTML='';$('xs').innerHTML='';$('exg').innerHTML='<div class="empty">Build lineups on the Lineup Builder tab to see your player exposure here.</div>';return}
+ const avg=f=>S.lus.reduce((a,L)=>a+L.reduce((s,x)=>s+f(x),0),0)/n;
+ const T=[['Lineups',n],['Unique players',new Set(S.lus.flat().map(x=>x.id)).size],['Avg projection',avg(x=>x.pr).toFixed(1)],['Avg ceiling',avg(x=>x.ce).toFixed(1)],['Avg salary','$'+Math.round(avg(x=>x.sal)).toLocaleString()],['Avg total own',avg(x=>x.ow).toFixed(0)+'%']];
+ $('xt').innerHTML=T.map(([l,v])=>`<div class="tl"><b class="m">${v}</b><span>${l}</span></div>`).join('');
+ const tm={};S.lus.forEach(L=>tm[L[0].tm]=(tm[L[0].tm]||0)+1);
+ $('tex').innerHTML='<span class="mu">QB team stacks</span>'+Object.entries(tm).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`<span class="chip">${t}<b>${(c/n*100).toFixed(0)}%</b></span>`).join('');
+ const qs={};S.lus.forEach(L=>{const q=L[0],f=flags(L),e=qs[q.id]=qs[q.id]||{q,n:0,stk:0,bb:0,full:0,naked:0,pt:{}},s=L.some(x=>x!==q&&f[x.id]&&f[x.id].r=='STK'),b=L.some(x=>f[x.id]&&f[x.id].r=='BB');
+  e.n++;if(s)e.stk++;if(b)e.bb++;if(s&&b)e.full++;if(!s)e.naked++;
+  L.forEach(x=>{if(x!==q&&x.tm==q.tm&&x.pos!='DST'){const o=e.pt[x.id]=e.pt[x.id]||{x,c:0};o.c++}})});
+ $('xs').innerHTML='<h4 class="xh">QB stacks</h4><div class="xsg">'+Object.values(qs).sort((a,b)=>b.n-a.n).map(e=>{const pc=e.n/n*100,top=Object.values(e.pt).sort((a,b)=>b.c-a.c).slice(0,4).map(o=>`${o.x.sn||o.x.n} <b>${o.c}</b>`).join(' · ');
+  return `<div class="qs"><div class="qh"><div class="xn"><b>${e.q.n}</b><span>${e.q.tm} ${ol(e.q)} · ${e.n} lineup${e.n>1?'s':''}</span></div><b class="m">${pc.toFixed(0)}%</b></div><div class="bar2"><i style="width:${pc}%;background:#ef4444"></i></div>
+  <div class="qm"><span><b>${e.stk}</b>stacked</span><span><b>${e.full}</b>full game</span><span><b>${e.bb}</b>bring-back</span><span><b>${e.naked}</b>naked</span></div><div class="qp">${top||'No stack partners yet'}</div></div>`}).join('')+'</div>';
+ const col=q=>{const a=S.pool.filter(p=>p.pos==q&&S.cnt[p.id]).map(p=>({p,e:S.cnt[p.id]/n*100})).sort((x,y)=>XS=='l'?(y.e-y.p.ow)-(x.e-x.p.ow):y.e-x.e);
+  return `<div class="xc ${q}${XP!='ALL'?' wide':''}"><h4>${q}<span>${a.length}</span></h4>`+a.map(({p,e})=>{const d=e-p.ow;return `<div class="xr2"><div class="xn"><b>${p.n}${ib(p)}</b><span>${p.tm} ${ol(p)}</span></div><div class="xv"><b class="m">${e.toFixed(0)}%</b><em class="${d>=0?'ps':'ng'}">${d>=0?'+':''}${d.toFixed(0)}</em></div><div class="bar2"><i style="width:${e}%"></i><u style="left:${Math.min(p.ow,100)}%" title="Field ${p.ow.toFixed(1)}%"></u></div></div>`}).join('')+'</div>'};
+ $('exg').innerHTML=(XP=='ALL'?POS:[XP]).map(col).join('')}
+renderExp();
 $('fd').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>loadDK(r.result);r.readAsText(f)};
 
 try{const s=JSON.parse(localStorage.getItem('dfs')||'null');if(s&&s.raw){load(s.raw);S.lock=new Set(s.lock);S.ex=new Set(s.ex);S.mx=s.mx||{};S.inj=s.inj||{};S.mn=s.mn||{};S.rh=s.rh;S.dh=s.dh;S.rules=Object.assign({pair:[],dst:[],game:[]},s.rules||{});if(s.dk)loadDK(s.dk);fillRules();renderPool()}}catch(e){}
