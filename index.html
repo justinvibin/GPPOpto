@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DFS GPP Lineup Builder</title>
-<link rel="icon" type="image/png" href="./favicon.png" />
+ <link rel="icon" type="image/png" href="./favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -125,6 +125,7 @@ table.ot th,table.ot td{text-align:center}table.ot th:nth-child(-n+2),table.ot t
 .ca button{padding:0 6px;font-size:12px;border-radius:8px;background:transparent;border:1px solid var(--line)}.lcard.lkd{border-color:var(--amb);box-shadow:0 0 0 1px var(--amb)}
 .srt select{width:100%;min-width:90px}
 #sdpt tr.lk td{background:color-mix(in srgb,var(--grn) 16%,transparent)}#sdpt th{cursor:pointer}
+#clr,#sdclr{background:transparent;color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent);align-self:center}
 .pb.CPT{background:#f59e0b;color:#2a1800}.pb.K{background:#0891b2}
 #sdgo{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff;border:0}#sdx{background:linear-gradient(135deg,#10b981,#16a34a);color:#fff;border:0}#sdfz{background:var(--amb);color:#2a1800;border:0}#sdcl{background:transparent;color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent)}
 </style></head><body>
@@ -132,7 +133,7 @@ table.ot th,table.ot td{text-align:center}table.ot th:nth-child(-n+2),table.ot t
  <div class="brand"><span class="logo">🏈</span><div><h1>GPP Lineup Lab</h1><div class="sub" style="margin:0">DraftKings NFL Classic · tournament lineup builder</div></div></div>
  <div class="ups">
   <label class="up"><input type="file" id="f" accept=".csv"><b>Projections</b><span id="st">Choose CSV</span></label>
-  <label class="up"><input type="file" id="fd" accept=".csv"><b>DK salaries</b><span id="ds">Choose CSV</span></label>
+  <label class="up"><input type="file" id="fd" accept=".csv"><b>DK salaries</b><span id="ds">Choose CSV</span></label><button id="clr" title="Clear projections, salaries and lineups">Clear data</button>
  </div>
  <div id="al" class="mu"></div>
 </header>
@@ -185,9 +186,9 @@ table.ot th,table.ot td{text-align:center}table.ot th:nth-child(-n+2),table.ot t
 
 <div class="card" id="ec"><b>Player exposure</b>
  <div class="sub" style="margin:4px 0 0">Bar = your share of lineups · tick = projected field ownership · chip = your exposure minus field ownership, in points (green = below the field, red = above, gray = about even)</div>
- <div id="xt" class="tls"></div><div id="tex" class="row" style="margin-bottom:12px"></div><div id="xs"></div><div id="xpf" class="row" style="margin-bottom:10px"></div><div id="exg" class="xg"></div></div></div><div data-v="o" style="display:none"><div class="card"><b>Game odds</b> <span class="mu">· Week 13 main slate · DraftKings lines via ESPN · pulled Dec 3</span>
+ <div id="xt" class="tls"></div><div id="tex" class="row" style="margin-bottom:12px"></div><div id="xs"></div><div id="xpf" class="row" style="margin-bottom:10px"></div><div id="exg" class="xg"></div></div></div><div data-v="o" style="display:none"><div class="card"><b>Game odds</b> <span class="mu" id="oddsLbl">· Week 14 · DraftKings lines via ESPN · snapshot Dec 8</span>
  <div id="ot" class="tls"></div>
- <div class="row" style="margin:4px 0 8px"><div id="ov"><button class="on" data-o="g">Games</button><button data-o="t">Team totals</button></div><button id="oe">Edit lines</button></div>
+ <div class="row" style="margin:4px 0 8px"><div id="ov"><button class="on" data-o="g">Games</button><button data-o="t">Team totals</button></div><button id="oe">Edit lines</button><button id="orf" title="Re-pull lines from ESPN (clears your edits)">Refresh odds</button></div>
  <div class="wrap" style="max-height:none"><table id="gt" class="ot"></table></div>
  <div class="sub" style="margin-top:8px">Click any column header to sort. Edit lines lets you update the home spread (negative = home favored) and the total, and implied totals update across the whole app. Δ columns compare to the opening line.</div></div>
 
@@ -202,7 +203,7 @@ table.ot th,table.ot td{text-align:center}table.ot th:nth-child(-n+2),table.ot t
 
 <div data-v="s" style="display:none">
  <div class="card"><b>Showdown</b> <span class="mu">· 1 Captain (1.5x points and salary) + 5 FLEX · separate from your main-slate lineups</span>
-  <div class="row" style="margin:10px 0"><label class="up"><input type="file" id="sdf" accept=".csv"><b>Showdown projections</b><span id="sdst">Choose CSV</span></label><label class="up"><input type="file" id="sdd" accept=".csv"><b>Showdown DK salaries</b><span id="sdds">Choose CSV</span></label></div>
+  <div class="row" style="margin:10px 0"><label class="up"><input type="file" id="sdf" accept=".csv"><b>Showdown projections</b><span id="sdst">Choose CSV</span></label><label class="up"><input type="file" id="sdd" accept=".csv"><b>Showdown DK salaries</b><span id="sdds">Choose CSV</span></label><button id="sdclr" title="Clear showdown projections, salaries and lineups">Clear data</button></div>
   <div class="grid"><label># Lineups<input id="sdn" type="number" value="20" min="1" max="150"></label><label>Ceiling weight <span id="vsdcw">70%</span><input id="sdcw" type="range" min="0" max="100" value="70"></label><label>Contrarian (own penalty) <span id="vsdco">4</span><input id="sdco" type="range" min="0" max="10" value="4"></label><label>Randomness <span id="vsdrn">25%</span><input id="sdrn" type="range" min="0" max="60" value="25"></label><label>Max player exposure %<input id="sdmx" type="number" value="60"></label><label>Max Captain % per player<input id="sdcx" type="number" value="35"></label><label>Min unique vs prior<input id="sdmd" type="number" value="2" min="1" max="5"></label><label>Min salary used<input id="sdms" type="number" value="48500" step="100"></label><label>Min projection<input id="sdmp" type="number" value="1" step="0.5"></label></div>
   <div class="row" style="margin-top:10px"><span class="mu">If a WR/TE is Captain, force his QB into FLEX:</span><select id="sdrt"></select><input id="sdrp" type="number" value="90" min="5" max="100" style="width:64px"><span class="mu">% of those lineups</span><button id="sdra">Add rule</button></div><div id="sdrl" class="row" style="margin-top:6px"></div>
   <div class="row" style="margin-top:10px"><button id="sdgo">Build lineups</button><button id="sdx">Export DK CSV</button><button id="sdfz">Finalize & save</button><label class="fo">Open saved lineups<input type="file" id="sdfl" accept=".json" hidden></label><button id="sdcl">Clear lineups</button><span id="sdgs" class="mu"></span></div></div>
@@ -351,13 +352,15 @@ $('ex').onclick=()=>{if(!S.lus.length){$('gs').textContent='Build lineups first.
 
 /* ---------- game odds ---------- */
 /* [away, home, home spread, total, open home spread, open total, away ML, home ML] */
-const G=[['SF','NYG',6.5,46.5,3,47.5,-314,255],['CIN','CLE',7,42.5,4.5,45.5,-354,284],['DET','ATL',5.5,54.5,3.5,47.5,-247,204],['GB','NO',5.5,43.5,4.5,45.5,-278,228],['JAC','CHI',-3,44.5,-2.5,47.5,138,-164],['LAC','TB',-6,41.5,1.5,46.5,254,-313],['WAS','TEN',3.5,43.5,1.5,46.5,-212,177],['MIA','DEN',-16.5,36.5,-9.5,42.5,820,-1380],['PHI','ARI',4.5,38.5,8.5,43.5,-216,180],['BUF','NE',8.5,44.5,-1.5,48.5,-478,369],['CAR','MIN',-7,44.5,-3.5,42.5,256,-316]];
-try{const o=JSON.parse(localStorage.getItem('dfs_odds')||'null');if(o)G.forEach((g,i)=>{if(o[i]){g[2]=o[i][0];g[3]=o[i][1]}})}catch(e){}
+const G=[['MIN','NE',4.5,39.5,-4.5,43.5,-226,188],['ATL','CLE',-4.5,35.5,-1.5,40.5,184,-221],['CHI','MIA',16.5,43.5,5.5,46.5,-2200,1080],['DEN','NYJ',3,42.5,5.5,40.5,-152,129],['HOU','WAS',2.5,44.5,2.5,44.5,-148,125],['IND','PHI',-3,41.5,-5.5,46.5,128,-151],['NO','CAR',-5.5,45.5,-2.5,43.5,210,-255],['TB','BAL',-2.5,43.5,-6,48.5,116,-137],['TEN','DET',-7.5,54.5,-7.5,47.5,338,-432],['KC','CIN',2.5,47.5,-1.5,48.5,-143,121],['LAC','LV',-3,43.5,5.5,43.5,133,-158],['LAR','SF',-5.5,46.5,1.5,49.5,221,-269],['NYG','SEA',-7,40.5,-7.5,45.5,272,-337],['BUF','GB',2.5,49.5,-1.5,49.5,-143,121],['PIT','JAC',-6.5,39.5,-3,44.5,255,-313]];
+let EDITS={},WK={key:'2026-2-14',label:'Week 14'};const edKey=()=>'dfs_odds_'+WK.key;
+function loadEdits(){try{EDITS=JSON.parse(localStorage.getItem(edKey())||'{}')}catch(e){EDITS={}}G.forEach(g=>{const e=EDITS[g[0]+'@'+g[1]];if(e){g[2]=e[0];g[3]=e[1]}})}
+const saveEdits=()=>{try{localStorage.setItem(edKey(),JSON.stringify(EDITS))}catch(e){}};loadEdits();
 const sg=n=>n>0?'+'+n:''+n;
 const fav=(a,h,hs)=>hs<0?h+' '+hs:hs>0?a+' '+(-hs):'PK';
 let AV=0;const GT=t=>{const g=G.find(g=>g[0]==t||g[1]==t);return g?g[3]:0};
 function applyOdds(){const T={};G.forEach(([a,h,hs,t])=>{T[h]=(t-hs)/2;T[a]=(t+hs)/2});const v=Object.values(T);AV=v.length?v.reduce((a,b)=>a+b,0)/v.length:0;S.pool.forEach(p=>{p.imp=T[p.tm]||0;p.oi=T[p.opp]||0})}
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('[data-v]').forEach(e=>e.style.display=e.dataset.v==b.dataset.t?'':'none')});
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('[data-v]').forEach(e=>e.style.display=e.dataset.v==b.dataset.t?'':'none');try{history.replaceState(null,'','#'+({b:'builder',o:'odds',s:'showdown'})[b.dataset.t])}catch(er){}});
 let OS={k:'tot',d:-1,v:'g',ed:false};
 function renderGames(){
  const gd=G.map(([a,h,hs,t,ohs,ot,ma,mh],i)=>({i,a,h,hs,t,ohs,ot,ma,mh,ia:(t+hs)/2,ih:(t-hs)/2,dt:t-ot,sp:Math.abs(hs),ds:Math.abs(hs-ohs),g:a+'@'+h,tot:t})),teams=[];
@@ -375,7 +378,7 @@ function renderGames(){
   teams.map((t,n)=>`<tr><td class="mu">${n+1}</td><td class="gm"><b>${t.tm}</b><u>${t.at?'@':'vs'}</u><span>${t.opp}</span></td><td>${bar(t.imp,ir)}</td><td>${d1(t.di)}</td><td class="m">${t.oi.toFixed(1)}</td><td><span class="fv">${ssg(t.sp)}</span></td><td class="m">${sg(t.ml)}</td><td class="m">${t.tot.toFixed(1)}</td><td>${d1(t.dt)}</td></tr>`).join('');
  $('gt').innerHTML='<tr>'+hd.map(([c,l])=>c?`<th data-k="${c}">${l}${OS.k==c?(OS.d<0?' ▼':' ▲'):''}</th>`:`<th style="cursor:default">${l}</th>`).join('')+'</tr>'+(OS.ed&&OS.v=='t'?'<tr><td colspan="9" class="mu">Switch to Games to edit lines.</td></tr>':'')+rows;
  $('gt').querySelectorAll('th[data-k]').forEach(t=>t.onclick=()=>{const c=t.dataset.k;OS.d=OS.k==c?-OS.d:(c=='g'||c=='tm'||(OS.v=='t'&&c=='sp')?1:-1);OS.k=c;renderGames()});
- $('gt').querySelectorAll('input').forEach(n=>n.onchange=()=>{G[+n.dataset.g][+n.dataset.f]=+n.value;try{localStorage.setItem('dfs_odds',JSON.stringify(G.map(g=>[g[2],g[3]])))}catch(e){}applyOdds();renderGames();renderPool()})}
+ $('gt').querySelectorAll('input').forEach(n=>n.onchange=()=>{G[+n.dataset.g][+n.dataset.f]=+n.value;{const g=G[+n.dataset.g];EDITS[g[0]+'@'+g[1]]=[g[2],g[3]];saveEdits()}applyOdds();renderGames();renderPool()})}
 document.querySelectorAll('#ov [data-o]').forEach(b=>b.onclick=()=>{OS.v=b.dataset.o;OS.k=OS.v=='g'?'tot':'imp';OS.d=-1;document.querySelectorAll('#ov [data-o]').forEach(x=>x.classList.toggle('on',x==b));renderGames()});
 $('oe').onclick=()=>{OS.ed=!OS.ed;$('oe').classList.toggle('on',OS.ed);$('oe').textContent=OS.ed?'Done editing':'Edit lines';renderGames()};
 renderGames();
@@ -545,7 +548,7 @@ const sdPack=()=>SD.lus.map(L=>({l:!!L.locked,c:snS(L.c),f:L.f.map(snS)}));
 const sdPj=L=>1.5*L.c.pr+L.f.reduce((a,x)=>a+x.pr,0);
 function sdUnpack(a){const m=x=>SD.pool.find(p=>p.id==x.id)||x;SD.lus=a.map(o=>{const L={c:m(o.c),f:o.f.map(m)};L.locked=o.l;return L});
  if(!SD.pool.length){const u={};SD.lus.forEach(L=>[L.c,...L.f].forEach(x=>u[x.id]=x));SD.pool=Object.values(u)}}
-const sdSave=()=>{try{localStorage.setItem('dfs_sd',JSON.stringify({raw:SD.raw,dk:SD.dkraw,lus:sdPack(),fin:SD.fin,lk:[...SD.lk],mc:SD.mc,mn:SD.mn,rules:SD.rules}))}catch(e){}};
+const sdSave=()=>{try{localStorage.setItem('dfs_sd',JSON.stringify({raw:SD.raw,dk:SD.dkraw,lus:sdPack(),fin:SD.fin,lk:[...SD.lk],mc:SD.mc,mn:SD.mn,rules:SD.rules,rh:SD.rh,dh:SD.dh}))}catch(e){}};
 function sdLoad(t){const rows=parseCSV(t),h=rows[0].map(x=>x.trim().toLowerCase()),ix=n=>h.indexOf(n),g=(r,n)=>r[ix(n)]||'';SD.raw=t;SD.lus=[];SD.fin=false;
  SD.pool=rows.slice(1).map((r,i)=>({i,id:g(r,'player id')||'x'+i,n:g(r,'player'),pos:g(r,'position').toUpperCase().replace('D/ST','DST'),tm:g(r,'team'),opp:g(r,'opponent'),sal:+g(r,'salary')||0,pr:+g(r,'projection')||0,ce:+g(r,'ceiling')||0,fo:+g(r,'flex ownership')||0,co:+g(r,'captain ownership')||0,to:+g(r,'total ownership')||0})).filter(p=>p.n&&p.sal);
  SD.pool.forEach(p=>{if(!p.to)p.to=p.co+p.fo});
@@ -618,7 +621,32 @@ $('sdfz').onclick=()=>{if(!SD.lus.length){$('sdgs').textContent='Build lineups f
  if(SD.fin){SD.fin=false;sdSave();sdRender();return}
  SD.fin=true;sdSave();sdRender();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,mode:'showdown',date:new Date().toISOString(),lus:sdPack()})],{type:'application/json'}));a.download='showdown-lineups-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();$('sdgs').textContent='Finalized. Saved a lineups file you can open on another device.'};
 $('sdfl').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);sdUnpack(d.lus);SD.fin=true;sdSave();sdRender();sdPool();$('sdgs').textContent='Opened '+SD.lus.length+' saved showdown lineups (finalized)'}catch(err){$('sdgs').textContent='Could not read that lineups file'}};r.readAsText(f);e.target.value=''};
-try{const s=JSON.parse(localStorage.getItem('dfs_sd')||'null');if(s){if(s.lk)SD.lk=new Set(s.lk);if(s.mc)SD.mc=s.mc;if(s.mn)SD.mn=s.mn;if(s.rules)SD.rules=s.rules;if(s.raw)sdLoad(s.raw);if(s.dk)sdLoadDK(s.dk);if(s.lus&&s.lus.length){sdUnpack(s.lus);SD.fin=s.fin;sdRender();sdSave()}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('dfs_sd')||'null');if(s){if(s.lk)SD.lk=new Set(s.lk);if(s.mc)SD.mc=s.mc;if(s.mn)SD.mn=s.mn;SD.rh=s.rh;SD.dh=s.dh;if(s.rules)SD.rules=s.rules;if(s.raw)sdLoad(s.raw);if(s.dk)sdLoadDK(s.dk);if(s.lus&&s.lus.length){sdUnpack(s.lus);SD.fin=s.fin;sdRender();sdSave()}}}catch(e){}
+function clearMain(){S.pool=[];S.raw='';S.dkmap=null;S.dkraw='';S.rh=null;S.dh=null;S.lus=[];S.fin=false;S.lock.clear();S.ex.clear();S.mx={};S.mn={};S.inj={};S.rules.pair=[];
+ $('st').textContent='Choose CSV';$('ds').textContent='Choose CSV';$('st').parentNode.classList.remove('ok');$('ds').parentNode.classList.remove('ok');$('al').textContent='';
+ save();renderPool();fillRules();renderLus();renderExp();$('gs').textContent='Cleared projections, salaries and lineups'}
+function clearSD(){SD.pool=[];SD.raw='';SD.dk=null;SD.dkraw='';SD.lus=[];SD.fin=false;SD.ex.clear();SD.lk.clear();SD.mn={};SD.mc={};SD.rules=[];
+ $('sdst').textContent='Choose CSV';$('sdds').textContent='Choose CSV';$('sdst').parentNode.classList.remove('ok');$('sdds').parentNode.classList.remove('ok');
+ sdSave();sdPool();sdRules();sdRender();$('sdgs').textContent='Cleared showdown projections, salaries and lineups'}
+let cdT=0,sdT=0;
+$('clr').onclick=()=>{if(!cdT){$('clr').textContent='Click again to confirm';cdT=setTimeout(()=>{cdT=0;$('clr').textContent='Clear data'},3000);return}clearTimeout(cdT);cdT=0;$('clr').textContent='Clear data';clearMain()};
+$('sdclr').onclick=()=>{if(!sdT){$('sdclr').textContent='Click again to confirm';sdT=setTimeout(()=>{sdT=0;$('sdclr').textContent='Clear data'},3000);return}clearTimeout(sdT);sdT=0;$('sdclr').textContent='Clear data';clearSD()};
+const nmbr=v=>{const n=parseFloat(v);return Number.isFinite(n)?n:null};
+function parseOdds(o){const A=o.awayTeamOdds||{},H=o.homeTeamOdds||{};
+ let hs=nmbr(H.current&&H.current.pointSpread&&H.current.pointSpread.alternateDisplayValue);if(hs==null)hs=nmbr(H.spread);
+ if(hs==null){const sp=nmbr(o.spread);if(sp!=null)hs=(A.favorite&&sp<0)?Math.abs(sp):(H.favorite&&sp>0)?-Math.abs(sp):sp}
+ const tot=nmbr(o.overUnder),ot=nmbr(o.open&&o.open.total&&o.open.total.alternateDisplayValue)??nmbr(o.open&&o.open.overUnder),ohs=nmbr(H.open&&H.open.pointSpread&&H.open.pointSpread.alternateDisplayValue);
+ return {hs,tot,ohs:ohs??hs,ot:ot??tot,ma:nmbr(A.moneyLine??(A.current&&A.current.moneyLine&&A.current.moneyLine.american))??0,mh:nmbr(H.moneyLine??(H.current&&H.current.moneyLine&&H.current.moneyLine.american))??0}}
+async function fetchOdds(){try{
+ const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json(),rows=[],T=t=>({JAX:'JAC',WSH:'WAS'})[t]||t;
+ (d.events||[]).forEach(e=>{const c=(e.competitions||[])[0];if(!c)return;const a=c.competitors.find(x=>x.homeAway=='away'),h=c.competitors.find(x=>x.homeAway=='home'),o=(c.odds||[])[0];if(!a||!h||!o)return;const p=parseOdds(o);if(p.hs==null||p.tot==null)return;rows.push([T(a.team.abbreviation),T(h.team.abbreviation),p.hs,p.tot,p.ohs,p.ot,p.ma,p.mh])});
+ if(!rows.length)throw 0;
+ if(d.season&&d.week)WK.key=d.season.year+'-'+(d.season.type||2)+'-'+d.week.number;WK.label='Week '+((d.week&&d.week.number)||'');
+ G.length=0;rows.forEach(x=>G.push(x));loadEdits();
+ $('oddsLbl').textContent='· '+WK.label+' · DraftKings lines via ESPN · updated '+new Date().toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+ }catch(e){$('oddsLbl').textContent+=' (could not reach ESPN, showing saved snapshot)'}
+ applyOdds();renderGames();renderPool();renderSR();fillRules()}
+$('orf').onclick=()=>{EDITS={};saveEdits();fetchOdds()};
 $('fd').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>loadDK(r.result);r.readAsText(f)};
 
 try{const s=JSON.parse(localStorage.getItem('dfs')||'null');if(s&&s.raw){load(s.raw);S.lock=new Set(s.lock);S.ex=new Set(s.ex);S.mx=s.mx||{};S.inj=s.inj||{};S.mn=s.mn||{};S.rh=s.rh;S.dh=s.dh;S.sr=Object.assign({noQB:'allow',vs:'allow',teams:{},games:{}},s.sr||{});S.rules=Object.assign({pair:[],dst:[],game:[]},s.rules||{});if(s.lus&&s.lus.length){unpackL(s.lus);S.fin=s.fin}if(s.dk)loadDK(s.dk);fillRules();renderPool();renderLus();renderExp()}}catch(e){}
@@ -627,10 +655,15 @@ try{const s=JSON.parse(localStorage.getItem('dfs')||'null');if(s&&s.raw){load(s.
 renderSR();
 const hs=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h+':'+t.length};
 async function autoLoad(){
- const get=async f=>{try{const r=await fetch(f+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)return null;const t=await r.text();return t.length>50&&!/<html/i.test(t.slice(0,300))?t:null}catch(e){return null}};
+ const get1=async u=>{try{const r=await fetch(u+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)return r.status==404?false:null;const t=await r.text();return t.length>50&&!/<html/i.test(t.slice(0,300))?t:null}catch(e){return null}};
+ const get=async f=>{await WKP;for(const d of ['weeks/'+WK.key+'/','']){const t=await get1(d+f);if(t||t===null)return t}return false};
  const p=await get('projections.csv'),d=await get('dksalaries.csv');let ch=[];
+ if(p===false&&S.rh&&S.raw&&hs(S.raw)===S.rh){clearMain();$('al').textContent=' · projections.csv was removed from the site, so the old data was cleared';return}
+ if(d===false&&S.dh&&S.dkraw&&hs(S.dkraw)===S.dh){S.dkmap=null;S.dkraw='';S.dh=null;S.pool.forEach(x=>{x.dkn=null});$('ds').textContent='Choose CSV';$('ds').parentNode.classList.remove('ok');save();renderPool();$('al').textContent=' · dksalaries.csv was removed from the site, so the old salaries were cleared'}
  if(p&&hs(p)!==S.rh){S.rh=hs(p);$('f').onchange({target:{files:[new Blob([p])]}});ch.push('projections')}
  if(d&&hs(d)!==S.dh){S.dh=hs(d);$('fd').onchange({target:{files:[new Blob([d])]}});ch.push('DK salaries')}
- if(ch.length){$('al').textContent=' · Loaded new '+ch.join(' + ')+' from the site files';setTimeout(save,500)}}
-autoLoad();
+ if(ch.length){$('al').textContent=' · Loaded new '+ch.join(' + ')+' from the site files';setTimeout(save,500)}
+ const sp=await get('showdown-projections.csv'),sx=await get('showdown-dksalaries.csv');
+ if(sp&&hs(sp)!==SD.rh){SD.rh=hs(sp);sdLoad(sp)}if(sx&&hs(sx)!==SD.dh){SD.dh=hs(sx);sdLoadDK(sx)}}
+let WKP=fetchOdds();autoLoad();{const m={builder:'b',odds:'o',showdown:'s'}[location.hash.slice(1)],btn=m&&document.querySelector('#nav button[data-t="'+m+'"]');if(btn)btn.click()}
 </script></body></html>
