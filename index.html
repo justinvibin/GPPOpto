@@ -175,7 +175,7 @@ table.ot th,table.ot td{text-align:center}table.ot th:nth-child(-n+2),table.ot t
   <input id="gkP" type="number" value="40" min="5" max="100" style="width:64px"><span class="mu">%</span><button id="gkA">Add game stack</button></div>
  <div class="sub" style="margin:4px 0">Game stack: the QB from the chosen team plus one different teammate for each slot you fill (up to 3, e.g. WR + WR/TE + WR/RB), plus at least the chosen number of players from the opposing team. A game stack replaces the global stack and bring-back checkboxes for that lineup.</div>
  <details style="margin-top:10px"><summary><b>Team rules</b> · stacks without a QB and “vs” mini stacks</summary>
- <div class="row" style="margin:8px 0"><label>Stack without QB (2+ teammates, no QB)<select id="nq"><option>allow</option><option>deny</option><option>force</option></select></label><label>Mini stack (opposing players, outside the QB game)<select id="nv"><option>allow</option><option>deny</option><option>force</option></select></label></div>
+ <div class="row" style="margin:8px 0"><label>Stack without QB (2+ teammates, no QB)<select id="nq"><option>allow</option><option>deny</option><option>force</option></select></label><label>Mini stack (opposing players, outside the QB game)<select id="nv"><option>allow</option><option>deny</option><option>force</option></select></label><label>Double bring-back (2+ opposing players vs. a stacked QB)<select id="nb"><option>allow</option><option>deny</option><option>force</option></select></label><label>Naked QB (no own RB/WR/TE)<select id="nk"><option value="auto">follow stack checkbox</option><option>allow</option><option>deny</option><option>force</option></select></label><label>Naked % (when force)<input id="nkp" type="number" value="10" min="0" max="100" style="width:70px"></label></div>
  <div class="sub">Per-game and per-team settings below override these. “default” follows the setting above; “force” requires it in every lineup.</div><div id="sr"></div></details>
  <div id="rl" style="margin-top:8px"></div></div>
 
@@ -262,15 +262,17 @@ function solve(pl,o,prev){
  const mn={};POS.forEach(p=>mn[p]=by[p].reduce((m,x)=>Math.min(m,x.sal),1e9));
  let best=null,bs=-1e9,nodes=0;
  const valid=pk=>{const qb=pk[0],dst=pk[pk.length-1];
-  if(o.sk&&!o.act.game&&!pk.some(x=>(x.pos=='WR'||x.pos=='TE')&&x.tm==qb.tm))return false;
+  if(o.sk&&!o.act.game&&o.nk!='allow'&&o.nk!='force'&&!pk.some(x=>(x.pos=='WR'||x.pos=='TE')&&x.tm==qb.tm))return false;
   if(o.bb&&!o.act.game&&!pk.some(x=>x.pos!='QB'&&x.pos!='DST'&&x.tm==qb.opp))return false;
   if(pk.some(x=>x.pos!='DST'&&x.tm==dst.opp))return false;
   const gr=o.act.game;if(gr){if(qb.tm!=gr.t||!slotsOK(pk,gr)||pk.filter(x=>x.tm==gr.o&&x.pos!='DST').length<gr.b)return false}
   for(const r of o.act.pairs){const a=pk.find(x=>x.id==r.a);if(a&&!pk.some(x=>pOK(r,a,x)))return false}
   for(const r of o.act.dst){if(dst.tm!=r.t||!pk.some(x=>x.id==r.frc))return false}
   if(o.req&&o.req.length&&!o.req.every(id=>pk.some(x=>x.id==id)))return false;
-  const sr=S.sr,tc={},gc={},qk=[qb.tm,qb.opp].sort().join('|');let nqs=false,vss=false;
-  pk.forEach(x=>{if(x.pos=='QB'||x.pos=='DST')return;if(x.tm!=qb.tm)tc[x.tm]=(tc[x.tm]||0)+1;const gk=[x.tm,x.opp].sort().join('|');if(gk!=qk){gc[gk]=gc[gk]||{};gc[gk][x.tm]=1}});
+  const sr=S.sr,tc={},gc={},qk=[qb.tm,qb.opp].sort().join('|');let nqs=false,vss=false;const stk=pk.some(x=>x!==qb&&x.tm==qb.tm&&x.pos!='DST'),bbn=stk?pk.filter(x=>x.tm==qb.opp&&x.pos!='DST').length:0;
+  if((sr.bb2=='deny'&&bbn>1)||(sr.bb2=='force'&&bbn<2))return false;
+  if((o.nk=='force'&&stk)||(o.nk=='deny'&&!stk))return false;
+  pk.forEach(x=>{if(x.pos=='QB'||x.pos=='DST')return;if(x.tm!=qb.tm&&!(stk&&x.tm==qb.opp))tc[x.tm]=(tc[x.tm]||0)+1;const gk=[x.tm,x.opp].sort().join('|');if(gk!=qk){gc[gk]=gc[gk]||{};gc[gk][x.tm]=1}});
   for(const t in tc)if(tc[t]>1){const m=sr.teams[t]&&sr.teams[t]!='default'?sr.teams[t]:sr.noQB;if(m=='deny')return false;nqs=true}
   for(const gk in gc)if(Object.keys(gc[gk]).length>1){const m=sr.games[gk]&&sr.games[gk]!='default'?sr.games[gk]:sr.vs;if(m=='deny')return false;vss=true}
   if((sr.noQB=='force'&&!nqs)||(sr.vs=='force'&&!vss))return false;
@@ -293,7 +295,7 @@ function solve(pl,o,prev){
    if(nodes++>o.cap)return;
    if(si==sl.length){if(sc>bs&&sal>=o.ms&&valid(pk)){bs=sc;best=pk.slice()}return}
    const p=sl[si],arr=by[p],s0=(si>0&&sl[si-1]==p)?st:0,mr=minRest(si+1);
-   for(let i=s0;i<arr.length;i++){const a=arr[i];
+   for(let i=s0;i<arr.length;i++){const a=arr[i];if(o.nk=='force'&&pk.length&&a.pos!='DST'&&a.tm==pk[0].tm)continue;
     if(sal+a.sal+mr>50000)continue;
     if(sc+a.s+ub(si+1,p,i+1)<=bs)break;
     pk.push(a);d(si+1,i+1,sal+a.sal,sc+a.s);pk.pop()}
@@ -311,11 +313,13 @@ function build(){
   const dsh=shuf();let off=0;const dq=S.rules.dst.map(r=>{const c=Math.min(Math.round(r.pct/100*o.n),o.n-off);const s=new Set(dsh.slice(off,off+c));off+=c;return s});
   const gsh=shuf();let go=0;const gq=S.rules.game.map(r=>{const c=Math.min(Math.round(r.pct/100*o.n),o.n-go);const s=new Set(gsh.slice(go,go+c));go+=c;return s});
   const base=new Set(S.lock);const mq2=S.pool.filter(p=>S.mn[p.id]>0).map(p=>({id:p.id,q:new Set(shuf().slice(0,Math.round(S.mn[p.id]/100*o.n)))}));
+  const nkm=$('nk').value,nkq=nkm=='force'?new Set(shuf().slice(0,Math.round(Math.min(100,Math.max(0,+$('nkp').value||0))/100*o.n))):null;
  setTimeout(()=>{
   for(let k=0;k<o.n;k++){
    S.lock=new Set([...base,...mq2.filter(m=>m.q.has(k)).map(m=>m.id)]);
    let pl=S.pool.filter(p=>(!S.dkmap||p.dkn)&&(!o.ai||!BADS.includes(S.inj[p.id]))&&!S.ex.has(p.id)&&(S.lock.has(p.id)||p.pr>=o.mp)&&(p.pos!='QB'||!p.imp||p.imp>=o.mq||S.lock.has(p.id))&&(S.lock.has(p.id)||(cnt[p.id]||0)<Math.ceil((S.mx[p.id]??o.mx)/100*o.tot)));
    pl.forEach(p=>p.s=(o.cw*p.ce+(1-o.cw)*p.pr)*vf(p)*(1+o.rn*(Math.random()*2-1))-o.co*p.ow/20+(S.lock.has(p.id)?1000:0));
+   o.nk=nkm=='force'?(nkq.has(k)?'force':'deny'):nkm=='auto'?undefined:nkm;
    o.act={pairs:S.rules.pair.filter((r,i)=>rq[i].has(k)&&byId(r.a)),dst:S.rules.dst.filter((r,i)=>dq[i].has(k)).map(r=>({...r})),game:S.rules.game.filter((r,i)=>gq[i].has(k))[0]};
    o.act.dst=o.act.dst.filter(r=>{const rb=pl.filter(p=>p.pos=='RB'&&p.tm==r.t&&(!r.rb||p.id==r.rb)).sort((a,b)=>b.s-a.s)[0];if(!rb||!pl.some(p=>p.pos=='DST'&&p.tm==r.t))return false;rb.s+=1000;r.frc=rb.id;return true});
    const keep=new Set();POS.forEach(q=>{const a=pl.filter(p=>p.pos==q).sort((x,y)=>y.s-x.s);a.slice(0,{QB:12,RB:20,WR:32,TE:12,DST:8}[q]).forEach(p=>keep.add(p));a.sort((x,y)=>y.s/y.sal-x.s/x.sal).slice(0,6).forEach(p=>keep.add(p))});
@@ -325,6 +329,7 @@ function build(){
    if(o.act.game){const gr=o.act.game;pl.filter(p=>(p.tm==gr.t||p.tm==gr.o)&&p.pos!='DST').forEach(p=>keep.add(p))}
    let L=solve([...keep],o,prev)||solve(pl,o,prev);
    if(!L&&(o.act.pairs.length||o.act.dst.length)){o.act={pairs:[],dst:[]};L=solve([...keep],o,prev)||solve(pl,o,prev)}
+   if(!L&&o.nk){o.nk=undefined;L=solve([...keep],o,prev)||solve(pl,o,prev)}
    if(!L)break;
    out.push(L);prev.push(new Set(L.map(x=>x.i)));L.forEach(x=>cnt[x.id]=(cnt[x.id]||0)+1)}
   out.sort((a,b)=>b.reduce((s,x)=>s+x.pr,0)-a.reduce((s,x)=>s+x.pr,0));out.push(...keepL);out.sort((a,b)=>b.reduce((s,x)=>s+x.pr,0)-a.reduce((s,x)=>s+x.pr,0));S.lock=base;S.lus=out;S.cnt=cnt;$('gs').textContent=out.length+' lineups built'+(keepL.length?' ('+keepL.length+' locked kept)':'')+(out.length<o.tot?' (stopped early: constraints too tight)':'');renderLus();save()},20)}
@@ -415,8 +420,9 @@ const PL={ANY:'skill player',QB:'QB',RB:'RB',WR:'WR',TE:'TE',WRTE:'WR/TE'};
 const byId=id=>S.pool.find(p=>p.id==id);
 const pOK=(r,a,x)=>x!==a&&x.tm==(r.side=='opp'?a.opp:a.tm)&&x.pos!='DST'&&(r.pos=='ANY'||x.pos==r.pos||(r.pos=='WRTE'&&(x.pos=='WR'||x.pos=='TE')));
 function fillRules(){$('pnames').innerHTML=S.pool.filter(p=>p.pos!='DST').map(p=>p.n).sort().map(n=>`<option value="${n}">`).join('');
- const T=[...new Set(S.pool.map(p=>p.tm))].sort((a,b)=>{const f=t=>(S.pool.find(p=>p.tm==t)||{}).imp||0;return f(b)-f(a)||a.localeCompare(b)});
- $('dt').innerHTML=T.map(t=>{const m=S.pool.find(p=>p.tm==t),i=m&&m.imp;return `<option value="${t}">${t}${i?' · '+i.toFixed(1)+' implied':''}</option>`}).join('');fillRB();fillGK();renderRules()}
+ const tsp=t=>{const g=G.find(g=>g[0]==t||g[1]==t);return g?(g[0]==t?-g[2]:g[2]):null};
+ const T=[...new Set(S.pool.map(p=>p.tm))].sort((a,b)=>{const x=tsp(a),y=tsp(b);return (x==null?99:x)-(y==null?99:y)||a.localeCompare(b)});
+ $('dt').innerHTML=T.map(t=>{const s=tsp(t);return `<option value="${t}">${t}${s==null?'':s==0?' · PK':' · '+(s>0?'+':'')+s}</option>`}).join('');fillRB();fillGK();renderRules()}
 function fillRB(){const t=$('dt').value;$('dr').innerHTML='<option value="">any RB</option>'+S.pool.filter(p=>p.pos=='RB'&&p.tm==t).sort((a,b)=>b.pr-a.pr).map(p=>`<option value="${p.id}">${p.n}</option>`).join('')}
 $('dt').onchange=fillRB;
 const SLP={WR:['WR'],TE:['TE'],RB:['RB'],WRTE:['WR','TE'],WRRB:['WR','RB'],RBTE:['RB','TE'],ANY:['WR','TE','RB']};
@@ -487,7 +493,7 @@ function renderExp(){const n=S.lus.length;$('fz').textContent=S.fin?'Unlock line
  $('exg').innerHTML=(XP=='ALL'?POS:[XP]).map(col).join('')}
 renderExp();
 const xc=(x,n)=>{const d=S.cnt[x.id]/n*100-x.ow;return d<-3?'lo':d>3?'hi':'eq'};
-function rebuildOne(k,req,ban,ret){const o={n:1,req:req||[],cw:$('cw').value/100,co:+$('co').value,rn:$('rn').value/100,mx:+$('mx').value,md:+$('md').value,ms:+$('ms').value,mp:+$('mp').value,sk:$('sk').checked,bb:$('bb').checked,ai:$('ai').checked,vg:$('vg').value/100,mq:+$('mq').value,cap:150000,act:{pairs:[],dst:[],game:undefined}};
+function rebuildOne(k,req,ban,ret){const o={n:1,req:req||[],cw:$('cw').value/100,co:+$('co').value,rn:$('rn').value/100,mx:+$('mx').value,md:+$('md').value,ms:+$('ms').value,mp:+$('mp').value,sk:$('sk').checked,bb:$('bb').checked,ai:$('ai').checked,vg:$('vg').value/100,mq:+$('mq').value,cap:150000,nk:$('nk').value=='auto'?undefined:$('nk').value=='force'?'deny':$('nk').value,act:{pairs:[],dst:[],game:undefined}};
  const old=S.lus[k],oth=S.lus.filter((_,i)=>i!=k),cnt={},tot=S.lus.length;oth.forEach(L=>L.forEach(x=>cnt[x.id]=(cnt[x.id]||0)+1));
  const vf=p=>{if(!AV||!p.imp)return 1;const d=p.pos=='DST'?AV-p.oi:p.imp-AV;return 1+0.5*o.vg*d/AV};
  const prep=nc=>{const pl=S.pool.filter(p=>(!S.dkmap||p.dkn)&&(!o.ai||!BADS.includes(S.inj[p.id]))&&!S.ex.has(p.id)&&(S.lock.has(p.id)||p.pr>=o.mp)&&(p.pos!='QB'||!p.imp||p.imp>=o.mq||S.lock.has(p.id))&&(nc||S.lock.has(p.id)||(cnt[p.id]||0)<Math.ceil((S.mx[p.id]??o.mx)/100*tot))&&!(ban||[]).includes(p.id));
@@ -502,10 +508,10 @@ function rebuildOne(k,req,ban,ret){const o={n:1,req:req||[],cw:$('cw').value/100
 $('lus').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.lk!=null){const L=S.lus[+b.dataset.lk];L.locked=!L.locked;save();renderLus()}else if(b.dataset.rb!=null)rebuildOne(+b.dataset.rb);else if(b.dataset.ed!=null)edOpen(+b.dataset.ed)};
 const MD=['default','allow','deny','force'];
 const sel=(id,v)=>`<select data-s="${id}">${MD.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select>`;
-function renderSR(){$('nq').value=S.sr.noQB;$('nv').value=S.sr.vs;
+function renderSR(){$('nq').value=S.sr.noQB;$('nv').value=S.sr.vs;$('nb').value=S.sr.bb2||'allow';$('nk').value=S.sr.nk||'auto';$('nkp').value=S.sr.nkp??10;
  $('sr').innerHTML='<div class="wrap" style="max-height:340px"><table class="srt"><tr><th>Game</th><th>Mini stack (vs)</th><th>Away: stack w/o QB</th><th>Home: stack w/o QB</th></tr>'+[...G].sort((a,b)=>b[3]-a[3]).map(([a,h,,t])=>{const k=[a,h].sort().join('|');return `<tr><td><b>${a}</b> @ <b>${h}</b> <span class="mu">${t}</span></td><td>${sel('g:'+k,S.sr.games[k]||'default')}</td><td>${sel('t:'+a,S.sr.teams[a]||'default')}</td><td>${sel('t:'+h,S.sr.teams[h]||'default')}</td></tr>`}).join('')+'</table></div>';
  $('sr').querySelectorAll('select').forEach(s=>s.onchange=()=>{const k=s.dataset.s.slice(0,1),id=s.dataset.s.slice(2);(k=='g'?S.sr.games:S.sr.teams)[id]=s.value;save()})}
-$('nq').onchange=()=>{S.sr.noQB=$('nq').value;save()};$('nv').onchange=()=>{S.sr.vs=$('nv').value;save()};
+$('nq').onchange=()=>{S.sr.noQB=$('nq').value;save()};$('nb').onchange=()=>{S.sr.bb2=$('nb').value;save()};$('nk').onchange=()=>{S.sr.nk=$('nk').value;save()};$('nkp').onchange=()=>{S.sr.nkp=+$('nkp').value;save()};$('nv').onchange=()=>{S.sr.vs=$('nv').value;save()};
 ['ls','q','pa'].forEach(id=>{const i=$(id),w=document.createElement('span');w.className='sb';i.parentNode.insertBefore(w,i);w.appendChild(i);const b=document.createElement('button');b.type='button';b.className='xb';b.textContent='✕';b.title='Clear';w.appendChild(b);const t=()=>b.style.display=i.value?'':'none';i.addEventListener('input',t);b.onclick=()=>{i.value='';t();if(i.oninput)i.oninput();i.focus()};t()});
 const snap=x=>({id:x.id,i:x.i,n:x.n,sn:x.sn,pos:x.pos,tm:x.tm,opp:x.opp,sal:x.sal,pr:x.pr,ce:x.ce,ow:x.ow,dkn:x.dkn,imp:x.imp,oi:x.oi});
 function packL(){return S.lus.map(L=>({l:!!L.locked,p:L.map(snap)}))}
