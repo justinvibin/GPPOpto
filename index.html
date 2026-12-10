@@ -126,6 +126,7 @@ table.ot th,table.ot td{text-align:center}table.ot th:nth-child(-n+2),table.ot t
 .srt select{width:100%;min-width:90px}
 #sdpt tr.lk td{background:color-mix(in srgb,var(--grn) 16%,transparent)}#sdpt th{cursor:pointer}
 #clr,#sdclr{background:transparent;color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent);align-self:center}
+[data-v="s"] .grid>label{justify-content:flex-end}
 .pb.CPT{background:#f59e0b;color:#2a1800}.pb.K{background:#0891b2}
 #sdgo{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff;border:0}#sdx{background:linear-gradient(135deg,#10b981,#16a34a);color:#fff;border:0}#sdfz{background:var(--amb);color:#2a1800;border:0}#sdcl{background:transparent;color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent)}
 </style></head><body>
@@ -204,7 +205,7 @@ table.ot th,table.ot td{text-align:center}table.ot th:nth-child(-n+2),table.ot t
 <div data-v="s" style="display:none">
  <div class="card"><b>Showdown</b> <span class="mu">· 1 Captain (1.5x points and salary) + 5 FLEX · separate from your main-slate lineups</span>
   <div class="row" style="margin:10px 0"><label class="up"><input type="file" id="sdf" accept=".csv"><b>Showdown projections</b><span id="sdst">Choose CSV</span></label><label class="up"><input type="file" id="sdd" accept=".csv"><b>Showdown DK salaries</b><span id="sdds">Choose CSV</span></label><button id="sdclr" title="Clear showdown projections, salaries and lineups">Clear data</button></div>
-  <div class="grid"><label># Lineups<input id="sdn" type="number" value="20" min="1" max="150"></label><label>Ceiling weight <span id="vsdcw">70%</span><input id="sdcw" type="range" min="0" max="100" value="70"></label><label>Contrarian (own penalty) <span id="vsdco">4</span><input id="sdco" type="range" min="0" max="10" value="4"></label><label>Randomness <span id="vsdrn">25%</span><input id="sdrn" type="range" min="0" max="60" value="25"></label><label>Max player exposure %<input id="sdmx" type="number" value="60"></label><label>Max Captain % per player<input id="sdcx" type="number" value="35"></label><label>Max QB Captain % (each QB)<input id="sdqx" type="number" value="10" min="0" max="100"></label><label>Max QB Captain % (all QBs combined)<input id="sdqt" type="number" value="20" min="0" max="100"></label><label>Min unique vs prior<input id="sdmd" type="number" value="2" min="1" max="5"></label><label>Min salary used<input id="sdms" type="number" value="48500" step="100"></label><label>Min projection<input id="sdmp" type="number" value="1" step="0.5"></label></div>
+  <div class="grid"><label># Lineups<input id="sdn" type="number" value="20" min="1" max="150"></label><label>Ceiling weight <span id="vsdcw">70%</span><input id="sdcw" type="range" min="0" max="100" value="70"></label><label>Contrarian (own penalty) <span id="vsdco">4</span><input id="sdco" type="range" min="0" max="10" value="4"></label><label>Randomness <span id="vsdrn">25%</span><input id="sdrn" type="range" min="0" max="60" value="25"></label><label>Max player exposure %<input id="sdmx" type="number" value="60"></label><label>Max CPT % per player<input id="sdcx" type="number" value="35"></label><label><span id="sdqal">Max QB CPT % (away)</span><input id="sdqa" type="number" value="15" min="0" max="100"></label><label><span id="sdqhl">Max QB CPT % (home)</span><input id="sdqh" type="number" value="15" min="0" max="100"></label><label>Min unique vs prior<input id="sdmd" type="number" value="2" min="1" max="5"></label><label>Min salary used<input id="sdms" type="number" value="48500" step="100"></label><label>Min projection<input id="sdmp" type="number" value="1" step="0.5"></label></div>
   <div class="row" style="margin-top:10px"><span class="mu">If a WR/TE is Captain, force his QB into FLEX:</span><select id="sdrt"></select><input id="sdrp" type="number" value="90" min="5" max="100" style="width:64px"><span class="mu">% of those lineups</span><button id="sdra">Add rule</button></div><div id="sdrl" class="row" style="margin-top:6px"></div>
   <div class="row" style="margin-top:10px"><button id="sdgo">Build lineups</button><button id="sdx">Export DK CSV</button><button id="sdfz">Finalize & save</button><label class="fo">Open saved lineups<input type="file" id="sdfl" accept=".json" hidden></label><button id="sdcl">Clear lineups</button><span id="sdgs" class="mu"></span></div></div>
  <div class="card" id="sdlc" style="display:none"><div class="row"><b>Lineups</b><input id="sdls" placeholder="Search a player in these lineups" style="min-width:240px"><span id="sdlcnt" class="mu"></span></div><div id="sdlus" class="lg"></div></div>
@@ -559,12 +560,12 @@ function sdLoad(t){const rows=parseCSV(t),h=rows[0].map(x=>x.trim().toLowerCase(
  SD.pool=rows.slice(1).map((r,i)=>({i,id:g(r,'player id')||'x'+i,n:g(r,'player'),pos:g(r,'position').toUpperCase().replace('D/ST','DST'),tm:g(r,'team'),opp:g(r,'opponent'),sal:+g(r,'salary')||0,pr:+g(r,'projection')||0,ce:+g(r,'ceiling')||0,fo:+g(r,'flex ownership')||0,co:+g(r,'captain ownership')||0,to:+g(r,'total ownership')||0})).filter(p=>p.n&&p.sal);
  SD.pool.forEach(p=>{if(!p.to)p.to=p.co+p.fo});
  SD.pool.forEach(p=>{p.sn=p.pos=='DST'?p.n.trim().split(/\s+/).pop():sdn(p.n)});
- $('sdst').textContent=SD.pool.length+' players loaded';$('sdst').parentNode.classList.add('ok');sdMatch();sdSave();sdRender();sdRules()}
+ $('sdst').textContent=SD.pool.length+' players loaded';$('sdst').parentNode.classList.add('ok');sdMatch();sdSave();sdRender();sdRules();sdQLabels()}
 function sdLoadDK(t){const rows=parseCSV(t),hi=rows.findIndex(r=>r.includes('Name + ID'));
  if(hi<0){$('sdds').textContent='No Name + ID column found. Use the showdown DKSalaries.csv.';return}
- const h=rows[hi],ix=k=>h.indexOf(k);SD.dkraw=t;SD.dk={};
- rows.slice(hi+1).forEach(r=>{const id=(r[ix('ID')]||'').trim();if(!id)return;const k=sdKey(r[ix('Name')]||'',r[ix('TeamAbbrev')]||'',r[ix('Position')]||'');(SD.dk[k]=SD.dk[k]||{})[r[ix('Roster Position')]]={n:r[ix('Name + ID')],s:+r[ix('Salary')]}});
- $('sdds').parentNode.classList.add('ok');sdMatch();sdSave();sdRender()}
+ const h=rows[hi],ix=k=>h.indexOf(k);SD.dkraw=t;SD.dk={};SD.game=null;
+ rows.slice(hi+1).forEach(r=>{const id=(r[ix('ID')]||'').trim();if(!id)return;if(!SD.game){const m=/([A-Z]{2,4})@([A-Z]{2,4})/.exec(r[ix('Game Info')]||'');if(m)SD.game={away:m[1],home:m[2]}}const k=sdKey(r[ix('Name')]||'',r[ix('TeamAbbrev')]||'',r[ix('Position')]||'');(SD.dk[k]=SD.dk[k]||{})[r[ix('Roster Position')]]={n:r[ix('Name + ID')],s:+r[ix('Salary')]}});
+ $('sdds').parentNode.classList.add('ok');sdMatch();sdSave();sdRender();sdQLabels()}
 function sdMatch(){if(!SD.dk)return;let m=0;
  SD.pool.forEach(p=>{const d=SD.dk[sdKey(p.n,p.tm,p.pos)];if(d&&d.CPT&&d.FLEX){p.cd=d.CPT;p.fd=d.FLEX;p.sal=d.FLEX.s;p.cal=d.CPT.s;m++}else{p.cd=p.fd=null}});
  $('sdds').textContent=SD.pool.length?'DK file: '+m+'/'+SD.pool.length+' matched'+(m==0?' · these files are for different games':''):'DK file loaded';sdPool()}
@@ -589,7 +590,7 @@ function sdBuild(){if(SD.fin){$('sdgs').textContent='Lineups are finalized. Clic
  setTimeout(()=>{const keep=SD.lus.filter(L=>L.locked),out=[],prev=keep.map(L=>new Set([L.c.id+'C',...L.f.map(x=>x.id)])),cnt={},cc={};keep.forEach(L=>{cnt[L.c.id]=(cnt[L.c.id]||0)+1;cc[L.c.id]=(cc[L.c.id]||0)+1;L.f.forEach(x=>cnt[x.id]=(cnt[x.id]||0)+1)});o.tot=o.n;o.n=Math.max(0,o.tot-keep.length);
   const sh=[...Array(o.n).keys()].sort(()=>Math.random()-.5);let off=0;const fq=SD.pool.filter(p=>SD.mn[p.id]>0&&(!SD.dk||p.cd)&&!SD.ex.has(p.id)).map(p=>{const c=Math.min(Math.round(SD.mn[p.id]/100*o.n),o.n-off),s=new Set(sh.slice(off,off+c));off+=c;return {id:p.id,s}});
   for(let k=0;k<o.n;k++){const fc=(fq.find(f=>f.s.has(k))||{}).id;const pl=pool.filter(p=>p.id==fc||(SD.lk.has(p.id)||(cnt[p.id]||0)<Math.ceil(o.mx/100*o.tot)));
-   pl.forEach(p=>{const b=(o.cw*p.ce+(1-o.cw)*p.pr)*(1+o.rn*(Math.random()*2-1));p.s=b-o.co*p.fo/20;p.cs=1.5*b-o.co*p.co/20;p.cal=p.cal||Math.round(p.sal*1.5/100)*100;p.ok=((cc[p.id]||0)<Math.ceil((SD.mc[p.id]??(p.pos=='QB'?+$('sdqx').value:o.cx))/100*o.tot)&&!(p.pos=='QB'&&[...out,...keep].filter(L=>L.c.pos=='QB').length>=Math.ceil(+$('sdqt').value/100*o.tot)))||p.id==fc});
+   pl.forEach(p=>{const b=(o.cw*p.ce+(1-o.cw)*p.pr)*(1+o.rn*(Math.random()*2-1));p.s=b-o.co*p.fo/20;p.cs=1.5*b-o.co*p.co/20;p.cal=p.cal||Math.round(p.sal*1.5/100)*100;p.ok=((cc[p.id]||0)<Math.ceil((SD.mc[p.id]??o.cx)/100*o.tot)&&!(p.pos=='QB'&&[...out,...keep].filter(L=>L.c.pos=='QB'&&L.c.tm==p.tm).length>=Math.ceil(sdQcap(p.tm)/100*o.tot)))||p.id==fc});
    o.act={};SD.rules.forEach(r=>{o.act[r.t]=Math.random()*100<r.pct});o.fc=fc;let L=sdSolve(pl,o,prev);if(!L&&SD.rules.length){o.act=null;L=sdSolve(pl,o,prev)}if(!L&&fc){o.fc=null;L=sdSolve(pl,o,prev)}if(!L)break;out.push(L);prev.push(new Set([L.c.id+'C',...L.f.map(x=>x.id)]));cc[L.c.id]=(cc[L.c.id]||0)+1;cnt[L.c.id]=(cnt[L.c.id]||0)+1;L.f.forEach(x=>cnt[x.id]=(cnt[x.id]||0)+1)}
   const pj=L=>1.5*L.c.pr+L.f.reduce((a,x)=>a+x.pr,0);SD.lus=out.concat(keep).sort((a,b)=>pj(b)-pj(a));
   $('sdgs').textContent=SD.lus.length+' lineups'+(keep.length?' ('+keep.length+' locked kept)':'')+' built'+(SD.lus.length<o.tot?' (stopped early: constraints too tight)':'');sdRender();sdSave()},20)}
@@ -611,12 +612,17 @@ $('sdrl').onclick=e=>{const b=e.target.closest('[data-rr]');if(!b)return;SD.rule
 const sdHas=L=>{const q=nk($('sdls').value||'');return !q||[L.c,...L.f].some(x=>nk(x.n).includes(q))};
 const sdClr=(id,fn)=>{const i=$(id),w=document.createElement('span');w.className='sb';i.parentNode.insertBefore(w,i);w.appendChild(i);const b=document.createElement('button');b.type='button';b.className='xb';b.textContent='✕';b.title='Clear';w.appendChild(b);const t=()=>b.style.display=i.value?'':'none';i.addEventListener('input',()=>{t();fn()});b.onclick=()=>{i.value='';t();fn();i.focus()};t()};
 sdClr('sdq',sdPool);sdClr('sdls',sdRender);
+const sdTm=t=>t=='JAX'?'JAC':t;
+function sdQLabels(){const T=[...new Set(SD.pool.map(p=>p.tm))].sort(),g=SD.game;
+ $('sdqal').textContent=g?'Max QB CPT % ('+g.away+', away)':(T[0]?'Max QB CPT % ('+T[0]+')':'Max QB CPT % (away)');
+ $('sdqhl').textContent=g?'Max QB CPT % ('+g.home+', home)':(T[1]?'Max QB CPT % ('+T[1]+')':'Max QB CPT % (home)')}
+function sdQcap(tm){const g=SD.game;if(g&&sdTm(g.away)==tm)return +$('sdqa').value;if(g&&sdTm(g.home)==tm)return +$('sdqh').value;const T=[...new Set(SD.pool.map(p=>p.tm))].sort();return T[0]==tm?+$('sdqa').value:+$('sdqh').value}
 $('sdgo').onclick=sdBuild;$('sdx').onclick=sdExport;
 [['sdcw','vsdcw','%'],['sdco','vsdco',''],['sdrn','vsdrn','%']].forEach(([a,b,u])=>$(a).oninput=()=>$(b).textContent=$(a).value+u);
 function sdRebuild(k){const rd=id=>+$(id).value,o={n:1,cw:rd('sdcw')/100,co:rd('sdco'),rn:rd('sdrn')/100,mx:rd('sdmx'),cx:rd('sdcx'),md:rd('sdmd'),ms:rd('sdms'),mp:rd('sdmp'),cap:200000},oth=SD.lus.filter((_,i)=>i!=k),old=SD.lus[k],tot=SD.lus.length,cnt={},cc={},tk=L=>new Set([L.c.id+'C',...L.f.map(x=>x.id)]);
  oth.forEach(L=>{cnt[L.c.id]=(cnt[L.c.id]||0)+1;cc[L.c.id]=(cc[L.c.id]||0)+1;L.f.forEach(x=>cnt[x.id]=(cnt[x.id]||0)+1)});
  const pl=SD.pool.filter(p=>(!SD.dk||p.cd)&&!SD.ex.has(p.id)&&p.pr>=o.mp&&(SD.lk.has(p.id)||(cnt[p.id]||0)<Math.ceil(o.mx/100*tot)));
- pl.forEach(p=>{const b=(o.cw*p.ce+(1-o.cw)*p.pr)*(1+o.rn*(Math.random()*2-1));p.s=b-o.co*p.fo/20;p.cs=1.5*b-o.co*p.co/20;p.cal=p.cal||Math.round(p.sal*1.5/100)*100;p.ok=(cc[p.id]||0)<Math.ceil((SD.mc[p.id]??(p.pos=='QB'?+$('sdqx').value:o.cx))/100*tot)&&!(p.pos=='QB'&&oth.filter(L=>L.c.pos=='QB').length>=Math.ceil(+$('sdqt').value/100*tot))});
+ pl.forEach(p=>{const b=(o.cw*p.ce+(1-o.cw)*p.pr)*(1+o.rn*(Math.random()*2-1));p.s=b-o.co*p.fo/20;p.cs=1.5*b-o.co*p.co/20;p.cal=p.cal||Math.round(p.sal*1.5/100)*100;p.ok=(cc[p.id]||0)<Math.ceil((SD.mc[p.id]??o.cx)/100*tot)&&!(p.pos=='QB'&&oth.filter(L=>L.c.pos=='QB'&&L.c.tm==p.tm).length>=Math.ceil(sdQcap(p.tm)/100*tot))});
  o.act={};SD.rules.forEach(r=>{o.act[r.t]=Math.random()*100<r.pct});const pv=[...oth.map(tk),tk(old)];let L=sdSolve(pl,o,pv);if(!L&&SD.rules.length){o.act=null;L=sdSolve(pl,o,pv)}if(!L){$('sdgs').textContent='Could not rebuild lineup #'+(k+1)+': constraints too tight';return}
  L.locked=old.locked;SD.lus[k]=L;SD.lus.sort((a,b)=>sdPj(b)-sdPj(a));$('sdgs').textContent='Rebuilt one lineup';sdRender();sdSave()}
 $('sdlus').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sl!=null){const L=SD.lus[+b.dataset.sl];L.locked=!L.locked;sdSave();sdRender()}else if(b.dataset.sr!=null)sdRebuild(+b.dataset.sr)};
@@ -633,7 +639,7 @@ function clearMain(){S.pool=[];S.raw='';S.dkmap=null;S.dkraw='';S.rh=null;S.dh=n
  save();renderPool();fillRules();renderLus();renderExp();$('gs').textContent='Cleared projections, salaries and lineups'}
 function clearSD(){SD.pool=[];SD.raw='';SD.dk=null;SD.dkraw='';SD.lus=[];SD.fin=false;SD.ex.clear();SD.lk.clear();SD.mn={};SD.mc={};SD.rules=[];
  $('sdst').textContent='Choose CSV';$('sdds').textContent='Choose CSV';$('sdst').parentNode.classList.remove('ok');$('sdds').parentNode.classList.remove('ok');
- sdSave();sdPool();sdRules();sdRender();$('sdgs').textContent='Cleared showdown projections, salaries and lineups'}
+ SD.game=null;sdSave();sdPool();sdRules();sdQLabels();sdRender();$('sdgs').textContent='Cleared showdown projections, salaries and lineups'}
 let cdT=0,sdT=0;
 $('clr').onclick=()=>{if(!cdT){$('clr').textContent='Click again to confirm';cdT=setTimeout(()=>{cdT=0;$('clr').textContent='Clear data'},3000);return}clearTimeout(cdT);cdT=0;$('clr').textContent='Clear data';clearMain()};
 $('sdclr').onclick=()=>{if(!sdT){$('sdclr').textContent='Click again to confirm';sdT=setTimeout(()=>{sdT=0;$('sdclr').textContent='Clear data'},3000);return}clearTimeout(sdT);sdT=0;$('sdclr').textContent='Clear data';clearSD()};
