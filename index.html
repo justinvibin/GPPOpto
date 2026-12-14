@@ -127,9 +127,17 @@ table.ot th,table.ot td{text-align:center}table.ot th:nth-child(-n+2),table.ot t
 #sdpt tr.lk td{background:color-mix(in srgb,var(--grn) 16%,transparent)}#sdpt th{cursor:pointer}
 .hm{font-weight:800;color:var(--ink)}
 #lus .own,#lus .own.lo,#lus .own.hi{color:var(--ink)}
+
+
+
+
+
+
+body.simple #lus .pr:not(.g0):not(.g1):not(.g2):not(.g3):not(.g4){opacity:.35}
+body.simple #lus .fl.rVS{background:#f59e0b;color:#2a1800;border-color:#f59e0b}body.simple #lus .pr:has(.fl.rVS){box-shadow:inset 3px 0 0 #f59e0b}
 .tc{font-weight:700;padding:0 5px;border-radius:5px;color:#fff;font-size:10px}.tc.t0{background:#0d9488}.tc.t1{background:#db2777}
 .pr.e0{box-shadow:inset 3px 0 0 #0d9488}.pr.e1{box-shadow:inset 3px 0 0 #db2777}
-#clr,#sdclr{background:transparent;color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent);align-self:center}
+#clr,#sdclr,#cr,#sdcr{background:transparent;color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent);align-self:center}
 [data-v="s"] .grid>label{justify-content:flex-end}
 .pb.CPT{background:#f59e0b;color:#2a1800}.pb.K{background:#0891b2}
 #sdgo{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff;border:0}#sdx{background:linear-gradient(135deg,#10b981,#16a34a);color:#fff;border:0}#sdfz{background:var(--amb);color:#2a1800;border:0}#sdcl{background:transparent;color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent)}
@@ -161,7 +169,7 @@ table.ot th,table.ot td{text-align:center}table.ot th:nth-child(-n+2),table.ot t
  <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="sk" checked>QB + pass-catcher stack</label>
  <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="bb" checked>Require bring-back</label>
  <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="ai" checked>Auto-exclude Out / IR / Doubtful</label>
- <button class="p" id="go">Build lineups</button><button id="ex">Export DK CSV</button><button id="fz">Finalize & save</button><label class="fo">Open saved lineups<input type="file" id="fl" accept=".json" hidden></label><button id="cl">Clear lineups</button><span id="gs" class="mu"></span>
+ <button class="p" id="go">Build lineups</button><button id="ex">Export DK CSV</button><button id="fz">Finalize & save</button><label class="fo">Open saved lineups<input type="file" id="fl" accept=".json" hidden></label><button id="cl">Clear lineups</button><button id="cr" title="Clear all rules, locks, exclusions and player min/max settings, and reset the settings above to defaults">Clear all rules</button><span id="gs" class="mu"></span>
 </div></div>
 
 <div class="card"><b>Correlation rules</b> <span class="mu">· each rule is applied to a % of your lineups</span>
@@ -185,7 +193,7 @@ table.ot th,table.ot td{text-align:center}table.ot th:nth-child(-n+2),table.ot t
  <div id="rl" style="margin-top:8px"></div></div>
 
 <div id="rv" style="display:none"><button class="on" data-r="l">Lineups</button><button data-r="x">Exposure</button></div>
-<div class="card" id="lc" style="display:none"><div class="row"><b>Lineups</b><input id="ls" placeholder="Search a player in these lineups" style="min-width:240px"><select id="sf"><option value="all">All stack types</option><option value="stk">QB stacked</option><option value="bb">Has bring-back</option><option value="full">Stack + bring-back</option><option value="nobb">No bring-back</option><option value="mini">Has mini stack</option><option value="naked">Naked QB (no stack)</option></select><span id="lcnt" class="mu"></span></div>
+<div class="card" id="lc" style="display:none"><div class="row"><b>Lineups</b><input id="ls" placeholder="Search a player in these lineups" style="min-width:240px"><select id="sf"><option value="all">All stack types</option><option value="stk">QB stacked</option><option value="bb">Has bring-back</option><option value="full">Stack + bring-back</option><option value="nobb">No bring-back</option><option value="mini">Has mini stack</option><option value="naked">Naked QB (no stack)</option></select><span id="lcnt" class="mu"></span><button id="sv" title="Gray out players who are not part of a stack, bring-back or VS pair; everyone in one keeps full color">Stacks view</button></div>
  <div class="sub" style="margin:8px 0 0">Rows with the same colored edge are in the same game. <b>STK</b> stacked with the QB · <b>BB</b> bring-back against the QB · <b>MINI</b> teammates without the QB (including D/ST + RB) · <b>VS</b> opposing players outside the QB game. The colored % beside a name is your exposure to that player (green = below field ownership, red = above, gray = about even). 🔒 keeps a lineup when you rebuild; ⟳ rebuilds only that lineup.</div>
  <div id="xw" class="sub" style="color:var(--bad);font-weight:600;margin-top:8px"></div><div id="lus" class="lg"></div></div>
 
@@ -211,7 +219,7 @@ table.ot th,table.ot td{text-align:center}table.ot th:nth-child(-n+2),table.ot t
   <div class="row" style="margin:10px 0"><label class="up"><input type="file" id="sdf" accept=".csv"><b>Showdown projections</b><span id="sdst">Choose CSV</span></label><label class="up"><input type="file" id="sdd" accept=".csv"><b>Showdown DK salaries</b><span id="sdds">Choose CSV</span></label><button id="sdclr" title="Clear showdown projections, salaries and lineups">Clear data</button></div>
   <div class="grid"><label># Lineups<input id="sdn" type="number" value="20" min="1" max="150"></label><label>Ceiling weight <span id="vsdcw">70%</span><input id="sdcw" type="range" min="0" max="100" value="70"></label><label>Contrarian (own penalty) <span id="vsdco">4</span><input id="sdco" type="range" min="0" max="10" value="4"></label><label>Randomness <span id="vsdrn">25%</span><input id="sdrn" type="range" min="0" max="60" value="25"></label><label>Max player exposure %<input id="sdmx" type="number" value="60"></label><label>Max CPT % per player<input id="sdcx" type="number" value="35"></label><label><span id="sdqal">Max QB CPT % (away)</span><input id="sdqa" type="number" value="15" min="0" max="100"></label><label><span id="sdqhl">Max QB CPT % (home)</span><input id="sdqh" type="number" value="15" min="0" max="100"></label><label>Min unique vs prior<input id="sdmd" type="number" value="2" min="1" max="5"></label><label>Min salary used<input id="sdms" type="number" value="48500" step="100"></label><label>Min projection<input id="sdmp" type="number" value="1" step="0.5"></label></div>
   <div class="row" style="margin-top:10px"><span class="mu">If a WR/TE is Captain, force his QB into FLEX:</span><select id="sdrt"></select><input id="sdrp" type="number" value="90" min="5" max="100" style="width:64px"><span class="mu">% of those lineups</span><button id="sdra">Add rule</button></div><div id="sdrl" class="row" style="margin-top:6px"></div>
-  <div class="row" style="margin-top:10px"><button id="sdgo">Build lineups</button><button id="sdx">Export DK CSV</button><button id="sdfz">Finalize & save</button><label class="fo">Open saved lineups<input type="file" id="sdfl" accept=".json" hidden></label><button id="sdcl">Clear lineups</button><span id="sdgs" class="mu"></span></div></div>
+  <div class="row" style="margin-top:10px"><button id="sdgo">Build lineups</button><button id="sdx">Export DK CSV</button><button id="sdfz">Finalize & save</button><label class="fo">Open saved lineups<input type="file" id="sdfl" accept=".json" hidden></label><button id="sdcl">Clear lineups</button><button id="sdcr" title="Clear all rules, locks, exclusions and Captain min/max settings, and reset the settings above to defaults">Clear all rules</button><span id="sdgs" class="mu"></span></div></div>
  <div class="card" id="sdlc" style="display:none"><div class="row"><b>Lineups</b><input id="sdls" placeholder="Search a player in these lineups" style="min-width:240px"><span id="sdlcnt" class="mu"></span></div><div class="sub" style="margin:6px 0 0">Header shows how many players come from each team, biggest group first (for example MIN 5 · NE 1). Each team has its own color: the colored strip and team tag on every player show which team he is on, and the header counts use the same colors.</div><div id="sdlus" class="lg"></div></div>
  <div class="card" id="sdec" style="display:none"><b>Player exposure</b> <span class="mu">· bar = total exposure, tick = projected field total ownership, chip = difference vs. field (green = below, red = above, gray = about even)</span><div id="sdexg" class="xg" style="margin-top:10px"></div></div>
  <div class="card"><b>Player pool</b><div class="row" style="margin-top:8px"><input id="sdq" placeholder="Search player, team or position" style="min-width:240px"></div><div class="wrap" style="margin-top:8px"><table id="sdpt"></table></div></div>
@@ -526,19 +534,20 @@ $('fz').onclick=()=>{if(!S.lus.length){$('gs').textContent='Build lineups first.
  if(S.fin){S.fin=false;save();renderLus();return}
  S.fin=true;save();renderLus();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,date:new Date().toISOString(),lus:packL()})],{type:'application/json'}));a.download='lineups-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();$('gs').textContent='Finalized. Saved a lineups file you can open on another device.'};
 $('fl').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);unpackL(d.lus);S.fin=true;save();renderLus();renderExp();$('gs').textContent='Opened '+S.lus.length+' saved lineups (finalized)'}catch(err){$('gs').textContent='Could not read that lineups file'}};r.readAsText(f);e.target.value=''};
-const SLN2=['QB','RB','RB','WR','WR','WR','TE','FLEX','DST'];let ED=null,ES={pl:0,ph:1,ol:0,oh:1};const gcol=(v,lo,hi,rev)=>{let t=hi>lo?(v-lo)/(hi-lo):.5;if(rev)t=1-t;return `background:hsla(${Math.round(10+130*t)},72%,${Math.round(52-12*t)}%,${(.28+.42*t).toFixed(2)})`};
+const SLN2=['QB','RB','RB','WR','WR','WR','TE','FLEX','DST'];let ED=null,ES={pl:0,ph:1,ol:0,oh:1},EDS={k:'sal',d:-1};const edCmp=(a,b)=>{const A=a[EDS.k],B=b[EDS.k];return (typeof A=='string'?A.localeCompare(B):A-B)*EDS.d||b.pr-a.pr};const gcol=(v,lo,hi,rev)=>{let t=hi>lo?(v-lo)/(hi-lo):.5;if(rev)t=1-t;return `background:hsla(${Math.round(10+130*t)},72%,${Math.round(52-12*t)}%,${(.28+.42*t).toFixed(2)})`};
 function edOpen(k){if(!S.pool.length)return;ED={k,orig:S.lus[k].map(x=>x.id),sl:ORD(S.lus[k]).slice(),sel:-1,q:''};edDraw();$('mmsg').textContent='';$('edm').style.display='grid'}
 function edClose(){$('edm').style.display='none';ED=null}
 const edSal=()=>ED.sl.reduce((a,x)=>a+(x?x.sal:0),0);
 function edElig(i){const t=SLN2[i],used=new Set(ED.sl.filter(Boolean).map(x=>x.id)),rem=50000-edSal(),mn=p=>Math.min(...S.pool.filter(x=>x.pos==p).map(x=>x.sal),1e9);
  const need=ED.sl.reduce((a,x,j)=>a+(j!=i&&!x?(SLN2[j]=='FLEX'?Math.min(mn('RB'),mn('WR'),mn('TE')):mn(SLN2[j])):0),0),q=nk(ED.q||'');
- const R=S.pool.filter(p=>!used.has(p.id)&&(t=='FLEX'?['RB','WR','TE'].includes(p.pos):p.pos==t)&&p.sal<=rem-need&&!S.ex.has(p.id)&&!BADS.includes(S.inj[p.id])&&(!S.dkmap||p.dkn)&&(!q||nk(p.n).includes(q)||p.tm.toLowerCase().includes(q))).sort((a,b)=>b.sal-a.sal||b.pr-a.pr);ES={pl:Math.min(...R.map(x=>x.pr)),ph:Math.max(...R.map(x=>x.pr)),ol:Math.min(...R.map(x=>x.ow)),oh:Math.max(...R.map(x=>x.ow))};return R}
+ const R=S.pool.filter(p=>!used.has(p.id)&&(t=='FLEX'?['RB','WR','TE'].includes(p.pos):p.pos==t)&&p.sal<=rem-need&&!S.ex.has(p.id)&&!BADS.includes(S.inj[p.id])&&(!S.dkmap||p.dkn)&&(!q||nk(p.n).includes(q)||p.tm.toLowerCase().includes(q))).sort(edCmp);ES={pl:Math.min(...R.map(x=>x.pr)),ph:Math.max(...R.map(x=>x.pr)),ol:Math.min(...R.map(x=>x.ow)),oh:Math.max(...R.map(x=>x.ow))};return R}
 function edDraw(){const s=edSal();
  $('mh').innerHTML=`<b>Edit lineup #${ED.k+1}</b> <span class="mu">· salary <b class="m">$${s}</b> · remaining <b class="m">$${50000-s}</b> · ✕ removes a player; click an empty slot to pick who fits, or auto-fill</span>`;
  $('msl').innerHTML=ED.sl.map((x,i)=>`<div class="ms${ED.sel==i?' on':''}" data-i="${i}"><span class="pb ${SLN2[i]}">${SLN2[i]}</span><span>${x?(x.sn||x.n)+' <small>'+x.tm+'</small>':'<i>empty · click to pick</i>'}</span><span class="m mu">${x?x.sal:''}</span>${x?`<button data-x="${i}">✕</button>`:'<span></span>'}</div>`).join('');
  const el=ED.sel>=0&&!ED.sl[ED.sel];
- $('mpl').innerHTML=el?`<div class="row"><b>Pick ${SLN2[ED.sel]}</b><input id="edq" placeholder="Search player or team" value="${ED.q||''}"><span class="mu">fits under $${50000-edSal()} remaining · Proj: red low → green high · Own: green low → red high</span></div><div class="wrap" style="max-height:48vh;margin-top:6px"><table><tr><th>Player</th><th>Team</th><th>Salary ▼</th><th>Proj</th><th>Own</th></tr>${edElig(ED.sel).slice(0,80).map(p=>`<tr data-p="${p.id}" style="cursor:pointer"><td>${p.n}${ib(p)}</td><td>${p.tm} ${ol(p)}</td><td class="m">${p.sal}</td><td class="m" style="${gcol(p.pr,ES.pl,ES.ph)}">${p.pr.toFixed(1)}</td><td class="m" style="${gcol(p.ow,ES.ol,ES.oh,true)}">${p.ow.toFixed(0)}%</td></tr>`).join('')||'<tr><td class="mu">No players fit.</td></tr>'}</table></div>`:'<div class="empty">Remove a player (✕), then click the empty slot to see who fits under the cap.</div>'}
+ $('mpl').innerHTML=el?`<div class="row"><b>Pick ${SLN2[ED.sel]}</b><input id="edq" placeholder="Search player or team" value="${ED.q||''}"><span class="mu">fits under $${50000-edSal()} remaining · Proj: red low → green high · Own: green low → red high</span></div><div class="wrap" style="max-height:48vh;margin-top:6px"><table><tr>${[['n','Player'],['tm','Team'],['sal','Salary'],['pr','Proj'],['ow','Own']].map(([k,l])=>`<th data-k="${k}" style="cursor:pointer">${l}${EDS.k==k?(EDS.d<0?' ▼':' ▲'):''}</th>`).join('')}</tr>${edElig(ED.sel).slice(0,80).map(p=>`<tr data-p="${p.id}" style="cursor:pointer"><td>${p.n}${ib(p)}</td><td>${p.tm} ${ol(p)}</td><td class="m">${p.sal}</td><td class="m" style="${gcol(p.pr,ES.pl,ES.ph)}">${p.pr.toFixed(1)}</td><td class="m" style="${gcol(p.ow,ES.ol,ES.oh,true)}">${p.ow.toFixed(0)}%</td></tr>`).join('')||'<tr><td class="mu">No players fit.</td></tr>'}</table></div>`:'<div class="empty">Remove a player (✕), then click the empty slot to see who fits under the cap.</div>'}
 $('edm').onclick=e=>{const t=e.target;if(t.id=='edm'){edClose();return}
+ const th=t.closest('th[data-k]');if(th){const k=th.dataset.k;EDS.d=EDS.k==k?-EDS.d:(k=='n'||k=='tm'?1:-1);EDS.k=k;edDraw();return}
  const x=t.closest('[data-x]');if(x){ED.sl[+x.dataset.x]=null;ED.sel=+x.dataset.x;edDraw();return}
  const sl=t.closest('.ms');if(sl&&!ED.sl[+sl.dataset.i]){ED.sel=+sl.dataset.i;edDraw();return}
  const p=t.closest('[data-p]');if(p){ED.sl[ED.sel]=byId(p.dataset.p);ED.sel=ED.sl.findIndex(v=>!v);edDraw()}};
@@ -665,6 +674,23 @@ async function fetchOdds(){try{
  }catch(e){$('oddsLbl').textContent+=' (could not reach ESPN, showing saved snapshot)'}
  applyOdds();renderGames();renderPool();renderSR();fillRules()}
 $('orf').onclick=()=>{EDITS={};saveEdits();fetchOdds()};
+let SV=false;try{SV=localStorage.getItem('dfs_simple')=='1'}catch(e){}
+function applySV(){document.body.classList.toggle('simple',SV);$('sv').classList.toggle('on',SV);$('sv').textContent=SV?'✓ Stacks view':'Stacks view'}
+$('sv').onclick=()=>{SV=!SV;try{localStorage.setItem('dfs_simple',SV?'1':'0')}catch(e){}applySV()};applySV();
+function clearRules(){S.lock.clear();S.ex.clear();S.mx={};S.mn={};S.rules={pair:[],dst:[],game:[]};S.sr={noQB:'allow',vs:'allow',bb2:'allow',nk:'auto',nkp:10,teams:{},games:{}};
+ save();renderPool();fillRules();renderSR();applyDef(DEFM);$('gs').textContent='Cleared all rules, locks, exclusions and player min/max settings, and reset the top settings to defaults'}
+function clearSDRules(){SD.lk.clear();SD.ex.clear();SD.mn={};SD.mc={};SD.rules=[];sdSave();sdPool();sdRules();applyDef(DEFS);$('sdgs').textContent='Cleared all Showdown rules, locks, exclusions and Captain min/max settings, and reset the top settings to defaults'}
+let crT=0,scT=0;
+$('cr').onclick=()=>{if(!crT){$('cr').textContent='Click again to confirm';crT=setTimeout(()=>{crT=0;$('cr').textContent='Clear all rules'},3000);return}clearTimeout(crT);crT=0;$('cr').textContent='Clear all rules';clearRules()};
+$('sdcr').onclick=()=>{if(!scT){$('sdcr').textContent='Click again to confirm';scT=setTimeout(()=>{scT=0;$('sdcr').textContent='Clear all rules'},3000);return}clearTimeout(scT);scT=0;$('sdcr').textContent='Clear all rules';clearSDRules()};
+const SETIDS=['n','cw','co','rn','vg','mq','mx','md','ms','mp','sk','bb','ai','sdn','sdcw','sdco','sdrn','sdmx','sdcx','sdqa','sdqh','sdmd','sdms','sdmp','sdrp'];
+const saveSet=()=>{try{const o={};SETIDS.forEach(i=>{const e=$(i);o[i]=e.type=='checkbox'?e.checked:e.value});localStorage.setItem('dfs_set',JSON.stringify(o))}catch(e){}};
+function syncLabels(){[['cw','vcw','%'],['co','vco',''],['rn','vrn','%'],['vg','vvg','%'],['sdcw','vsdcw','%'],['sdco','vsdco',''],['sdrn','vsdrn','%']].forEach(([a,b,u])=>$(b).textContent=$(a).value+u)}
+function loadSet(){try{const o=JSON.parse(localStorage.getItem('dfs_set')||'null');if(o)SETIDS.forEach(i=>{if(i in o){const e=$(i);if(e.type=='checkbox')e.checked=o[i];else e.value=o[i]}})}catch(e){}syncLabels()}
+SETIDS.forEach(i=>{const e=$(i);e.addEventListener('input',()=>{saveSet();syncLabels()});e.addEventListener('change',saveSet)});
+loadSet();addEventListener('load',loadSet);addEventListener('pageshow',loadSet);
+const DEFM={n:20,cw:70,co:4,rn:25,vg:50,mq:22,mx:50,md:2,ms:49000,mp:4,sk:true,bb:true,ai:true},DEFS={sdn:20,sdcw:70,sdco:4,sdrn:25,sdmx:60,sdcx:35,sdqa:15,sdqh:15,sdmd:2,sdms:48500,sdmp:1,sdrp:90};
+function applyDef(D){for(const i in D){const e=$(i);if(typeof D[i]=='boolean')e.checked=D[i];else e.value=D[i]}syncLabels();saveSet()}
 $('fd').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>loadDK(r.result);r.readAsText(f)};
 
 try{const s=JSON.parse(localStorage.getItem('dfs')||'null');if(s&&s.raw){load(s.raw);S.lock=new Set(s.lock);S.ex=new Set(s.ex);S.mx=s.mx||{};S.inj=s.inj||{};S.mn=s.mn||{};S.rh=s.rh;S.dh=s.dh;S.sr=Object.assign({noQB:'allow',vs:'allow',teams:{},games:{}},s.sr||{});S.rules=Object.assign({pair:[],dst:[],game:[]},s.rules||{});if(s.lus&&s.lus.length){unpackL(s.lus);S.fin=s.fin}if(s.dk)loadDK(s.dk);fillRules();renderPool();renderLus();renderExp()}}catch(e){}
